@@ -1,12 +1,37 @@
-import { ImageIcon } from "lucide-react";
+import {
+  BikeIcon,
+  BinocularsIcon,
+  CameraIcon,
+  FishIcon,
+  FootprintsIcon,
+  ImageIcon,
+  TentIcon,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+
+const ACTIVITY_ICONS = {
+  hiking: { label: "Hiking", Icon: FootprintsIcon },
+  camping: { label: "Camping", Icon: TentIcon },
+  fishing: { label: "Fishing", Icon: FishIcon },
+  biking: { label: "Biking", Icon: BikeIcon },
+  wildlife: { label: "Wildlife viewing", Icon: BinocularsIcon },
+  photography: { label: "Photography", Icon: CameraIcon },
+} as const;
+
+export type ParkActivity = keyof typeof ACTIVITY_ICONS;
 
 export interface ParkCardProps {
   name: string;
   state: string;
   imageUrl?: string;
   imageAlt?: string;
+  activities?: ParkActivity[];
 }
 
 export default function ParkCard({
@@ -14,11 +39,12 @@ export default function ParkCard({
   state,
   imageUrl,
   imageAlt,
+  activities,
 }: ParkCardProps) {
   return (
     <article className="flex aspect-[4/3] w-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm">
       {/* Image: 80% of the card height */}
-      <div className="min-h-0 flex-[4] bg-muted">
+      <div className="relative min-h-0 flex-[4] bg-muted">
         {imageUrl ? (
           <img
             src={imageUrl}
@@ -30,6 +56,32 @@ export default function ParkCard({
           <div className="flex size-full items-center justify-center text-muted-foreground">
             <ImageIcon className="size-8" aria-hidden="true" />
           </div>
+        )}
+
+        {/* Optional activity icons, overlaid on the bottom of the image */}
+        {activities && activities.length > 0 && (
+          <ul
+            aria-label="Activities"
+            className="absolute inset-x-2 bottom-2 flex flex-wrap gap-1.5"
+          >
+            {activities.map((activity) => {
+              const { label, Icon } = ACTIVITY_ICONS[activity];
+              return (
+                <li key={activity}>
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={<span tabIndex={0} />}
+                      className="flex size-7 cursor-pointer items-center justify-center rounded-full bg-background/70 text-foreground shadow-sm ring-1 ring-black/5 backdrop-blur-md transition-colors hover:bg-background/90"
+                    >
+                      <Icon className="size-4" aria-hidden="true" />
+                      <span className="sr-only">{label}</span>
+                    </TooltipTrigger>
+                    <TooltipContent>{label}</TooltipContent>
+                  </Tooltip>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
 
