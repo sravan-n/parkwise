@@ -5,6 +5,7 @@ Parkwise is a web app for discovering parks, saving favorites, and planning trip
 ## Technology stack
 
 - **React 19** for the user interface
+- **TypeScript 6** for type checking application code
 - **Vite 8** for development and production builds
 - **React Router 7** for client-side routing
 - **Tailwind CSS 4** and **shadcn/ui** for styling and UI components

@@ -1,4 +1,4 @@
-import ParkCard from "./ParkCard"
+import ParkCard from "./ParkCard";
 
 export default function Explore() {
   return <ParkCard />;
