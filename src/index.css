@@ -129,3 +129,9 @@
     @apply font-sans;
     }
 }
+@utility glass {
+  @apply rounded-2xl border border-white/30 bg-background/60 shadow-lg ring-1 ring-black/5 backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:ring-white/5;
+  @supports not (backdrop-filter: blur(1px)) {
+    @apply bg-background/95;
+  }
+}

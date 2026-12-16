@@ -14,7 +14,7 @@ export default function Nav() {
 
   return (
     <header className="sticky top-0 z-50 px-4 sm:px-6 lg:px-8 pt-4">
-      <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 rounded-2xl border border-white/30 bg-background/60 px-4 py-2 shadow-lg ring-1 ring-black/5 backdrop-blur-xl backdrop-saturate-150 supports-[not(backdrop-filter)]:bg-background/95 dark:border-white/10 dark:ring-white/5">
+      <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 glass px-4 py-2">
         {/* Left: title */}
         <Link to="/" className="justify-self-start text-lg font-semibold">
           Parkwise
