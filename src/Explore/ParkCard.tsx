@@ -1,4 +1,4 @@
-import {
+﻿import {
   BikeIcon,
   BinocularsIcon,
   CameraIcon,
@@ -6,6 +6,7 @@ import {
   FootprintsIcon,
   ImageIcon,
   TentIcon,
+  type LucideIcon,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -20,18 +21,19 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import type { ParkActivity } from "@/services/models/park";
 
-const ACTIVITY_ICONS = {
+const ACTIVITY_ICONS: Record<
+  ParkActivity,
+  { label: string; Icon: LucideIcon }
+> = {
   hiking: { label: "Hiking", Icon: FootprintsIcon },
   camping: { label: "Camping", Icon: TentIcon },
   fishing: { label: "Fishing", Icon: FishIcon },
   biking: { label: "Biking", Icon: BikeIcon },
   wildlife: { label: "Wildlife viewing", Icon: BinocularsIcon },
   photography: { label: "Photography", Icon: CameraIcon },
-} as const;
-
-export type ParkActivity = keyof typeof ACTIVITY_ICONS;
-
+};
 export interface ParkCardProps {
   name: string;
   state: string;
