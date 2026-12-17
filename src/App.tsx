@@ -1,5 +1,6 @@
-import { useMatch } from "react-router-dom";
+﻿import { useMatch } from "react-router-dom";
 
+import ChatBot from "@/components/layout/ChatBot";
 import Footer from "@/components/layout/Footer";
 import Main from "@/components/layout/Main";
 import Nav from "@/components/layout/Nav";
@@ -15,6 +16,7 @@ function App() {
       {isParkRoute ? <ParkNav /> : <Nav />}
       <Main />
       <Footer />
+      <ChatBot />
     </div>
   );
 }
