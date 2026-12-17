@@ -16,7 +16,7 @@ httpClient.interceptors.request.use((config) => {
   if (!apiKey) {
     return Promise.reject(
       new Error(
-        "Missing VITE_NPS_API_KEY. Add it to .env.local (see .env.example).",
+        "Missing NPS API Key",
       ),
     );
   }
