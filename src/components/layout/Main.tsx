@@ -2,6 +2,9 @@ import { Route, Routes } from "react-router-dom";
 
 import Explore from "@/Explore/Explore";
 import Favorites from "@/Favorites/Favorites";
+import Overview from "@/Park/Overview";
+import Park from "@/Park/Park";
+import UnderConstruction from "@/Park/UnderConstruction";
 
 export default function Main() {
   return (
@@ -10,6 +13,12 @@ export default function Main() {
         <Routes>
           <Route path="/" element={<Explore />} />
           <Route path="/favorites" element={<Favorites />} />
+          <Route path="/parks/:parkId" element={<Park />}>
+            <Route index element={<Overview />} />
+            <Route path="tbd1" element={<UnderConstruction />} />
+            <Route path="tbd2" element={<UnderConstruction />} />
+            <Route path="tbd3" element={<UnderConstruction />} />
+          </Route>
         </Routes>
       </div>
     </main>

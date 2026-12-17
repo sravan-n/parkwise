@@ -28,7 +28,7 @@ export default function Nav() {
           <NavigationMenuList className="gap-1">
             <NavigationMenuItem>
               <NavigationMenuLink
-                active={pathname === "/"}
+                active={pathname === "/" || pathname.startsWith("/parks")}
                 render={<Link to="/" />}
               >
                 Explore

@@ -14,9 +14,11 @@ export default function Explore() {
         {parks.map((park) => (
           <ParkCard
             key={park.id}
+            id={park.id}
             name={park.name}
             state={park.state}
             designation={park.designation}
+            closed={park.closed}
             imageUrl={park.imageUrl}
             activities={park.activities}
           />

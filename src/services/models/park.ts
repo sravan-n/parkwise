@@ -16,11 +16,19 @@ export type ParkDesignation =
   | "Seashore"
   | "Memorial";
 
+export interface ParkContact {
+  mailingAddress: string[];
+  phone: string;
+}
+
 export interface Park {
   id: string;
   name: string;
   state: string;
   designation?: ParkDesignation;
+  closed?: boolean;
   imageUrl?: string;
+  photos?: string[];
+  contact?: ParkContact;
   activities?: ParkActivity[];
 }

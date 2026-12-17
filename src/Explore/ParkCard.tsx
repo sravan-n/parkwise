@@ -1,13 +1,5 @@
-﻿import {
-  BikeIcon,
-  BinocularsIcon,
-  CameraIcon,
-  FishIcon,
-  FootprintsIcon,
-  ImageIcon,
-  TentIcon,
-  type LucideIcon,
-} from "lucide-react";
+﻿import { ImageIcon } from "lucide-react";
+import { Link } from "react-router-dom";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,32 +14,26 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { ACTIVITY_ICONS } from "@/lib/activities";
 import type { ParkActivity, ParkDesignation } from "@/services/models/park";
 
-const ACTIVITY_ICONS: Record<
-  ParkActivity,
-  { label: string; Icon: LucideIcon }
-> = {
-  hiking: { label: "Hiking", Icon: FootprintsIcon },
-  camping: { label: "Camping", Icon: TentIcon },
-  fishing: { label: "Fishing", Icon: FishIcon },
-  biking: { label: "Biking", Icon: BikeIcon },
-  wildlife: { label: "Wildlife viewing", Icon: BinocularsIcon },
-  photography: { label: "Photography", Icon: CameraIcon },
-};
 export interface ParkCardProps {
+  id: string;
   name: string;
   state: string;
   designation?: ParkDesignation;
+  closed?: boolean;
   imageUrl?: string;
   imageAlt?: string;
   activities?: ParkActivity[];
 }
 
 export default function ParkCard({
+  id,
   name,
   state,
   designation,
+  closed,
   imageUrl,
   imageAlt,
   activities,
@@ -73,6 +59,13 @@ export default function ParkCard({
         {designation && (
           <Badge variant="outline" className="absolute top-2 left-2">
             {designation}
+          </Badge>
+        )}
+
+        {/* Closed badge, top-right of the image */}
+        {closed && (
+          <Badge variant="destructive" className="absolute top-2 right-2">
+            Closed
           </Badge>
         )}
 
@@ -111,7 +104,12 @@ export default function ParkCard({
           </CardTitle>
           <CardDescription className="truncate text-xs">{state}</CardDescription>
         </div>
-        <Button size="sm" className="shrink-0">
+        <Button
+          size="sm"
+          className="shrink-0"
+          nativeButton={false}
+          render={<Link to={`/parks/${id}`} />}
+        >
           View Park
         </Button>
       </CardFooter>
