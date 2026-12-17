@@ -3,9 +3,9 @@
 import ExploreFilter from "./ExploreFilter";
 import ParkCard from "./ParkCard";
 
-const parks = getParks();
-
 export default function Explore() {
+  const parks = getParks();
+
   return (
     <div className="flex flex-col gap-4">
       <ExploreFilter />
@@ -20,6 +20,7 @@ export default function Explore() {
             designation={park.designation}
             closed={park.closed}
             imageUrl={park.imageUrl}
+            imageAlt={park.imageAlt}
             activities={park.activities}
           />
         ))}

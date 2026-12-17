@@ -1,9 +1,10 @@
-import { StrictMode } from "react";
+﻿import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App";
 import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider } from "@/components/theme-provider";
+import AppInitializer from "@/components/layout/AppInitializer";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 const rootElement = document.getElementById("root");
@@ -17,7 +18,9 @@ createRoot(rootElement).render(
     <ThemeProvider defaultTheme="system" storageKey="parkwise-theme">
       <BrowserRouter>
         <TooltipProvider>
-          <App />
+          <AppInitializer>
+            <App />
+          </AppInitializer>
         </TooltipProvider>
       </BrowserRouter>
     </ThemeProvider>
