@@ -10,6 +10,7 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
 
+import NavFilters from "./NavFilters";
 import NavSearch from "./NavSearch";
 
 export default function Nav() {
@@ -54,8 +55,9 @@ export default function Nav() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        {/* Right: search, theme toggle and profile */}
+        {/* Right: filters (home only), search, theme toggle and profile */}
         <div className="flex items-center gap-1 justify-self-end">
+          {pathname === "/" && <NavFilters />}
           <NavSearch />
           <ModeToggle />
           <Button variant="ghost" size="icon" aria-label="Profile">
