@@ -1,7 +1,7 @@
-import { CircleUserIcon } from "lucide-react";
+import { CircleUserIcon, SearchIcon } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
-import ThemeToggle from "@/components/theme/ThemeToggle";
+import { ModeToggle } from "@/components/mode-toggle";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -52,9 +52,12 @@ export default function Nav() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        {/* Right: theme toggle and profile */}
+        {/* Right: search, theme toggle and profile */}
         <div className="flex items-center gap-1 justify-self-end">
-          <ThemeToggle />
+          <Button variant="ghost" size="icon" aria-label="Search">
+            <SearchIcon />
+          </Button>
+          <ModeToggle />
           <Button variant="ghost" size="icon" aria-label="Profile">
             <CircleUserIcon />
           </Button>
