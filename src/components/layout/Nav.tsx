@@ -1,4 +1,4 @@
-import { CircleUserIcon, SearchIcon } from "lucide-react";
+﻿import { CircleUserIcon } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
 import { ModeToggle } from "@/components/mode-toggle";
@@ -9,6 +9,8 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
+
+import NavSearch from "./NavSearch";
 
 export default function Nav() {
   const { pathname } = useLocation();
@@ -54,9 +56,7 @@ export default function Nav() {
 
         {/* Right: search, theme toggle and profile */}
         <div className="flex items-center gap-1 justify-self-end">
-          <Button variant="ghost" size="icon" aria-label="Search">
-            <SearchIcon />
-          </Button>
+          <NavSearch />
           <ModeToggle />
           <Button variant="ghost" size="icon" aria-label="Profile">
             <CircleUserIcon />
