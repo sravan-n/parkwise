@@ -33,7 +33,7 @@ export default function ParkNav() {
   const basePath = `/parks/${match?.params.parkId ?? ""}`;
 
   return (
-    <header className="sticky top-0 z-50 px-4 sm:px-6 lg:px-8 pt-4">
+    <header className="sticky top-0 z-50 shrink-0 px-4 sm:px-6 lg:px-8 pt-4">
       <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 glass px-4 py-2">
         {/* Left: home and park name */}
         <div className="flex min-w-0 items-center gap-2 justify-self-start">

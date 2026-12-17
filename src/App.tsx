@@ -12,7 +12,7 @@ function App() {
   const isParkRoute = useMatch("/parks/*") !== null;
 
   return (
-    <div className="flex min-h-svh flex-col">
+    <div className="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden">
       {isParkRoute ? <ParkNav /> : <Nav />}
       <Main />
       <Footer />

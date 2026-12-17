@@ -17,11 +17,17 @@ export const ParkService = {
    * GET /parks: lists parks from the NPS API.
    * Axios rejects the promise for non-2xx responses and network errors.
    */
+  // async getParks(params: GetParksParams = {}): Promise<NpsListResponse<NpsPark>> {
+  //   const { data } = await httpClient.get<NpsListResponse<NpsPark>>("/parks", {
+  //     params,
+  //   });
+  //   return data;
+  // },
+
   async getParks(params: GetParksParams = {}): Promise<NpsListResponse<NpsPark>> {
-    const { data } = await httpClient.get<NpsListResponse<NpsPark>>("/parks", {
-      params,
-    });
-    return data;
+    void params;
+    const response = await fetch(`${import.meta.env.BASE_URL}nps-response.json`);
+    return response.json();
   },
 
   /**

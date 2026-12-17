@@ -16,7 +16,7 @@ export default function Nav() {
   const { pathname } = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 px-4 sm:px-6 lg:px-8 pt-4">
+    <header className="sticky top-0 z-50 shrink-0 px-4 sm:px-6 lg:px-8 pt-4">
       <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 glass px-4 py-2">
         {/* Left: title */}
         <Link to="/" className="justify-self-start text-lg font-semibold">
