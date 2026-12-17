@@ -9,6 +9,7 @@
   type LucideIcon,
 } from "lucide-react";
 
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -21,7 +22,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import type { ParkActivity } from "@/services/models/park";
+import type { ParkActivity, ParkDesignation } from "@/services/models/park";
 
 const ACTIVITY_ICONS: Record<
   ParkActivity,
@@ -37,6 +38,7 @@ const ACTIVITY_ICONS: Record<
 export interface ParkCardProps {
   name: string;
   state: string;
+  designation?: ParkDesignation;
   imageUrl?: string;
   imageAlt?: string;
   activities?: ParkActivity[];
@@ -45,6 +47,7 @@ export interface ParkCardProps {
 export default function ParkCard({
   name,
   state,
+  designation,
   imageUrl,
   imageAlt,
   activities,
@@ -64,6 +67,13 @@ export default function ParkCard({
           <div className="flex size-full items-center justify-center text-muted-foreground">
             <ImageIcon className="size-8" aria-hidden="true" />
           </div>
+        )}
+
+        {/* Optional designation badge, top-left of the image */}
+        {designation && (
+          <Badge variant="outline" className="absolute top-2 left-2">
+            {designation}
+          </Badge>
         )}
 
         {/* Optional activity icons, overlaid on the bottom of the image */}

@@ -16,6 +16,7 @@ export default function Explore() {
             key={park.id}
             name={park.name}
             state={park.state}
+            designation={park.designation}
             imageUrl={park.imageUrl}
             activities={park.activities}
           />
