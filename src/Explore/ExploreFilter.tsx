@@ -37,7 +37,7 @@ export default function ExploreFilter() {
   return (
     <Card
       size="sm"
-      className="glass sticky top-0 z-40 shrink-0 border-white/30 bg-background/60 shadow-lg ring-1 ring-black/5 backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:ring-white/5"
+      className="glass top-0 z-40 shrink-0 border-white/30 bg-background/60 shadow-lg ring-1 ring-black/5 backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:ring-white/5"
     >
       <CardContent className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-1">
