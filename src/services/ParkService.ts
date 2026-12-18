@@ -1,4 +1,4 @@
-﻿import { httpClient } from "@/services/http-client";
+﻿import httpService from "@/services/HttpService";
 import type { NpsListResponse, NpsPark } from "@/services/models/nps";
 import { Park } from "./models/park";
 
@@ -15,7 +15,7 @@ export class ParkService {
   /** GET /parks: get parks, stores them in parksData */
   async callParksApi(): Promise<void> {
     if (this.parksData.length === 0) {
-      const response = await httpClient.get<{ data?: Record<string, unknown>[] }>(
+      const response = await httpService.get<{ data?: Record<string, unknown>[] }>(
         "/parks",
       );
       this.parksData = (response.data.data ?? []).map((item) => new Park(item));
