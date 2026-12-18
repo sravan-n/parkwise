@@ -9,7 +9,7 @@ export class Park {
   public designation: string = "";
   public parkCode: string = "";
   public description: string = "";
-  public activities: unknown[] = []; // ToDo
+  public activities: string[] = [];
   public states: string = "";
   public directionsInfo: string = "";
   public directionsUrl: string = "";
@@ -31,7 +31,11 @@ export class Park {
       this.directionsInfo = sourceObject["directionsInfo"] || "";
       this.directionsUrl = sourceObject["directionsUrl"] || "";
       this.weatherInfo = sourceObject["weatherInfo"] || "";
-      this.activities = sourceObject["activities"] || [];
+      if (sourceObject["activities"]) {
+        this.activities = sourceObject["activities"].map(
+          (activity: { id: string | number; name: string }) => activity.name,
+        );
+      }
       if (sourceObject["addresses"]) {
         this.addresses = sourceObject["addresses"].map(
           (address: Record<string, any>) => new Address(address),

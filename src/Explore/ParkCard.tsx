@@ -14,18 +14,17 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ACTIVITY_ICONS } from "@/lib/activities";
-import type { ParkActivity, ParkDesignation } from "@/services/models/park";
+import activitiesService from "@/services/ActivityService";
 
 export interface ParkCardProps {
   id: string;
   name: string;
   state: string;
-  designation?: string | ParkDesignation;
+  designation?: string;
   closed?: boolean;
   imageUrl?: string;
   imageAlt?: string;
-  activities?: ParkActivity[];
+  activities?: string[];
 }
 
 export default function ParkCard({
@@ -76,7 +75,7 @@ export default function ParkCard({
             className="absolute inset-x-2 bottom-2 flex flex-wrap gap-1.5"
           >
             {activities.map((activity) => {
-              const { label, Icon } = ACTIVITY_ICONS[activity];
+              const Icon = activitiesService.getActivityIcon(activity);
               return (
                 <li key={activity}>
                   <Tooltip>
@@ -85,9 +84,9 @@ export default function ParkCard({
                       className="flex size-7 cursor-pointer items-center justify-center rounded-full bg-background/70 text-foreground shadow-sm ring-1 ring-black/5 backdrop-blur-md transition-colors hover:bg-background/90"
                     >
                       <Icon className="size-4" aria-hidden="true" />
-                      <span className="sr-only">{label}</span>
+                      <span className="sr-only">{activity}</span>
                     </TooltipTrigger>
-                    <TooltipContent>{label}</TooltipContent>
+                    <TooltipContent>{activity}</TooltipContent>
                   </Tooltip>
                 </li>
               );

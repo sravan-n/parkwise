@@ -2,7 +2,8 @@ import axios from "axios";
 import { toast } from "@/components/ui/toast";
 
 // DONT COMMIT API KEY
-const apiKey = "g4z0Hq6Pt6cgrggiZoA9u1jHvrA3FFrogrIJZHXe"; // Replace with your actual API key or use environment variables for security
+// const apiKey = "g4z0Hq6Pt6cgrggiZoA9u1jHvrA3FFrogrIJZHXe"; // Replace with your actual API key or use environment variables for security
+const apiKey = "1234";
 
 export const httpClient = axios.create({
   baseURL: "https://developer.nps.gov/api/v1",
