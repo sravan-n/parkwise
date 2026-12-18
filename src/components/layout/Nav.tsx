@@ -57,7 +57,9 @@ export default function Nav() {
 
         {/* Right: filters (home only), search, theme toggle and profile */}
         <div className="flex items-center gap-1 justify-self-end">
-          {pathname === "/" && <NavFilters />}
+          {pathname === "/" && (
+            <NavFilters />
+          )}
           <NavSearch />
           <ModeToggle />
           <Button variant="ghost" size="icon" aria-label="Profile">

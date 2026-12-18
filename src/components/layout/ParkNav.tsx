@@ -64,14 +64,9 @@ export default function ParkNav() {
                 {park.designation && (
                   <Badge className="shrink-0">{park.designation}</Badge>
                 )}
-                {park.closed && (
-                  <Badge variant="destructive" className="shrink-0">
-                    Closed
-                  </Badge>
-                )}
               </div>
               <span className="truncate text-xs text-muted-foreground">
-                {park.state}
+                {park.states}
               </span>
             </div>
           )}

@@ -8,9 +8,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { STATES } from "@/services/constants/states";
+import { useStateContext } from "@/context/StateAndParksContext";
 
-// Placeholder until the user's live location is fetched
-const CURRENT_STATE_KEY = "CA";
 
 const stateItems = STATES.map((state) => ({
   label: state.value,
@@ -18,14 +17,20 @@ const stateItems = STATES.map((state) => ({
 }));
 
 export default function NavFilters() {
+  const { stateCode, setStateCode } = useStateContext();
+
   return (
     <div className="hidden items-center gap-2 lg:flex">
-      <Select items={stateItems} defaultValue={CURRENT_STATE_KEY}>
+      <Select
+        items={stateItems}
+        value={stateCode}
+        onValueChange={(value) => setStateCode(value ?? "")}
+      >
         <SelectTrigger size="sm" aria-label="State" className="w-40">
           <MapPinIcon />
           <SelectValue placeholder="Select a state" />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent className="max-h-80">
           {stateItems.map((state) => (
             <SelectItem key={state.value} value={state.value}>
               {state.label}

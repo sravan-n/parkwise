@@ -12,7 +12,10 @@ export default function Main() {
       <div className="glass h-full min-h-0 min-w-0 w-full overflow-hidden">
         <div className="h-full min-h-0 overflow-x-hidden overflow-y-auto p-4 sm:p-6">
           <Routes>
-            <Route path="/" element={<Explore />} />
+            <Route
+              path="/"
+              element={<Explore />}
+            />
             <Route path="/favorites" element={<Favorites />} />
             <Route path="/parks/:parkId" element={<Park />}>
               <Route index element={<Overview />} />

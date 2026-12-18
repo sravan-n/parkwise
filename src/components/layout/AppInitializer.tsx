@@ -1,5 +1,5 @@
 import { CircleAlertIcon } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -13,21 +13,24 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { InitializerService } from "@/services/InitializerService";
 import locationService from "@/services/LocationService";
+import { StateAndParksContext } from "@/context/StateAndParksContext";
+import { parkService } from "@/services/ParkService";
+import type { Park as ParkModel } from "@/services/models/park";
 
 type Status = "loading" | "ready" | "error";
 
-export default function AppInitializer({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function AppInitializer({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<Status>("loading");
   const [locationResolved, setLocationResolved] = useState(false);
-  const [stateCode, setStateCode] = useState<string>();
+  const [stateCode, setStateCode] = useState("");
+  const [parks, setParks] = useState<ParkModel[]>([]);
 
   const run = useCallback(() => {
     InitializerService.initialize(stateCode)
-      .then(() => setStatus("ready"))
+      .then(() => {
+        setParks([...parkService.getParks()]);
+        setStatus("ready");
+      })
       .catch(() => setStatus("error"));
   }, [stateCode]);
 
@@ -40,8 +43,8 @@ export default function AppInitializer({
           coords.longitude,
         ),
       )
-      .then(() => setStateCode(locationService.getStateCodeFromGeocode()))
-      .catch(() => setStateCode(undefined))
+      .then(() => setStateCode(locationService.getStateCodeFromGeocode() ?? ""))
+      .catch(() => setStateCode(""))
       .finally(() => setLocationResolved(true));
   }, []);
 
@@ -51,7 +54,15 @@ export default function AppInitializer({
     }
   }, [locationResolved, run]);
 
-  if (status === "ready") return children;
+  if (status === "ready") {
+    return (
+      <StateAndParksContext.Provider
+        value={{ stateCode, setStateCode, parks, setParks }}
+      >
+        {children}
+      </StateAndParksContext.Provider>
+    );
+  }
 
   return (
     <div className="flex min-h-svh items-center justify-center p-4">

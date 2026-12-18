@@ -1,25 +1,38 @@
 import { parkService } from "@/services/ParkService";
 
-// Shared promise so concurrent callers (e.g. React StrictMode running effects
-// twice in development) trigger only one set of API calls.
-let initPromise: Promise<void> | null = null;
+// Keep initialization promises by state so concurrent callers for the same
+// state share a request, while a state change can start a new request.
+const initPromises = new Map<string, Promise<void>>();
+
+function normalizeStateCode(stateCode?: string): string {
+  return stateCode?.trim().toUpperCase() ?? "";
+}
 
 export const InitializerService = {
   /** Runs the startup API calls. Safe to call more than once. */
   initialize(stateCode?: string): Promise<void> {
-    if (initPromise) {
-      return initPromise;
+    const normalizedStateCode = normalizeStateCode(stateCode);
+    const existingPromise = initPromises.get(normalizedStateCode);
+    if (existingPromise) {
+      return existingPromise;
     }
 
-    initPromise = (
-      parkService.parksData.length > 0
+    const promise =
+      parkService.parksData.length > 0 &&
+      parkService.loadedStateCode === normalizedStateCode
         ? Promise.resolve()
-        : parkService.callParksApi(stateCode)
-    ).catch((error: unknown) => {
-      initPromise = null;
-      throw error;
-    });
+        : parkService.callParksApi(normalizedStateCode);
 
-    return initPromise;
+    const trackedPromise = promise.then(
+      () => {
+        initPromises.delete(normalizedStateCode);
+      },
+      (error: unknown) => {
+        initPromises.delete(normalizedStateCode);
+        throw error;
+      },
+    );
+    initPromises.set(normalizedStateCode, trackedPromise);
+    return trackedPromise;
   }
 };
