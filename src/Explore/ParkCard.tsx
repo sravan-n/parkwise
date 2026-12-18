@@ -66,7 +66,7 @@ export default function ParkCard({
           </Badge>
         )} */}
 
-        {/* Optional activity icons, overlaid on the bottom of the image */}
+        {/* Optional activity icons, overlaid on the bottom of the image
         {activities && activities.length > 0 && (
           <ul
             aria-label="Activities"
@@ -90,7 +90,7 @@ export default function ParkCard({
               );
             })}
           </ul>
-        )}
+        )} */}
       </div>
 
       {/* Footer: 20% of the card height. Name and state left, button right */}
