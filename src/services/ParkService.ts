@@ -2,6 +2,7 @@
 import type { NpsListResponse, NpsPark } from "@/services/models/nps";
 import { Park } from "./models/park";
 
+const apiKey = "<API_KEY>";
 
 export class ParkService {
   public parksData: Park[] = [];
@@ -13,10 +14,17 @@ export class ParkService {
   }
 
   /** GET /parks: get parks, stores them in parksData */
-  async callParksApi(): Promise<void> {
+  async callParksApi(stateCode?: string): Promise<void> {
     if (this.parksData.length === 0) {
       const response = await httpService.get<{ data?: Record<string, unknown>[] }>(
         "/parks",
+        {
+          baseURL: "https://developer.nps.gov/api/v1",
+          headers: {
+            "X-Api-Key": apiKey,
+          },
+          params: stateCode ? { stateCode } : undefined,
+        },
       );
       this.parksData = (response.data.data ?? []).map((item) => new Park(item));
     }

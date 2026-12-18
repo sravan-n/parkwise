@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/empty";
 import { Spinner } from "@/components/ui/spinner";
 import { InitializerService } from "@/services/InitializerService";
+import locationService from "@/services/LocationService";
 
 type Status = "loading" | "ready" | "error";
 
@@ -21,16 +22,34 @@ export default function AppInitializer({
   children: React.ReactNode;
 }) {
   const [status, setStatus] = useState<Status>("loading");
+  const [locationResolved, setLocationResolved] = useState(false);
+  const [stateCode, setStateCode] = useState<string>();
 
   const run = useCallback(() => {
-    InitializerService.initialize()
+    InitializerService.initialize(stateCode)
       .then(() => setStatus("ready"))
       .catch(() => setStatus("error"));
+  }, [stateCode]);
+
+  useEffect(() => {
+    locationService
+      .getCoordinates()
+      .then((coords) =>
+        locationService.callReverseGeocodeApi(
+          coords.latitude,
+          coords.longitude,
+        ),
+      )
+      .then(() => setStateCode(locationService.getStateCodeFromGeocode()))
+      .catch(() => setStateCode(undefined))
+      .finally(() => setLocationResolved(true));
   }, []);
 
   useEffect(() => {
-    run();
-  }, [run]);
+    if (locationResolved) {
+      run();
+    }
+  }, [locationResolved, run]);
 
   if (status === "ready") return children;
 

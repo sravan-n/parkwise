@@ -6,7 +6,7 @@ let initPromise: Promise<void> | null = null;
 
 export const InitializerService = {
   /** Runs the startup API calls. Safe to call more than once. */
-  initialize(): Promise<void> {
+  initialize(stateCode?: string): Promise<void> {
     if (initPromise) {
       return initPromise;
     }
@@ -14,7 +14,7 @@ export const InitializerService = {
     initPromise = (
       parkService.parksData.length > 0
         ? Promise.resolve()
-        : parkService.callParksApi()
+        : parkService.callParksApi(stateCode)
     ).catch((error: unknown) => {
       initPromise = null;
       throw error;
