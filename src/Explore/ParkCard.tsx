@@ -39,9 +39,9 @@ export default function ParkCard({
   activities,
 }: ParkCardProps) {
   return (
-    <Card className="aspect-[4/3] w-full min-w-0 max-w-full gap-0 py-0">
+    <Card className="aspect-4/3 w-full min-w-0 max-w-full gap-0 py-0">
       {/* Image: 80% of the card height */}
-      <div className="relative min-h-0 flex-[4] bg-muted">
+      <div className="relative min-h-0 flex-4 bg-muted">
         {imageUrl ? (
           <img
             src={imageUrl}
