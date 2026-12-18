@@ -3,6 +3,7 @@ import axios, { type AxiosInstance, type AxiosRequestConfig } from "axios";
 import { toast } from "@/components/ui/toast";
 import { NPS_API_BASE_URL } from "@/services/constants/nps-api";
 
+// DONT Commit API Key
 const NPS_API_KEY = "<API_KEY>";
 
 export class HttpService {
