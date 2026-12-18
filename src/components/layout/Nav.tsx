@@ -35,7 +35,7 @@ export default function Nav() {
                 Explore
               </NavigationMenuLink>
             </NavigationMenuItem>
-            <NavigationMenuItem>
+            {/* <NavigationMenuItem>
               <NavigationMenuLink
                 active={pathname === "/favorites"}
                 render={<Link to="/favorites" />}
@@ -51,7 +51,7 @@ export default function Nav() {
               >
                 My Trips
               </NavigationMenuLink>
-            </NavigationMenuItem>
+            </NavigationMenuItem> */}
           </NavigationMenuList>
         </NavigationMenu>
 

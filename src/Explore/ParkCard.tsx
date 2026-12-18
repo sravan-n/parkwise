@@ -107,7 +107,7 @@ export default function ParkCard({
           nativeButton={false}
           render={<Link to={`/parks/${id}`} />}
         >
-          View Park
+          Explore
         </Button>
       </CardFooter>
     </Card>
