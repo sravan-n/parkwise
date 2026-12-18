@@ -6,6 +6,7 @@ import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider } from "@/components/theme-provider";
 import AppInitializer from "@/components/layout/AppInitializer";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "@/components/ui/toast";
 
 const rootElement = document.getElementById("root");
 
@@ -15,14 +16,16 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <ThemeProvider defaultTheme="system" storageKey="parkwise-theme">
-      <BrowserRouter>
-        <TooltipProvider>
-          <AppInitializer>
-            <App />
-          </AppInitializer>
-        </TooltipProvider>
-      </BrowserRouter>
-    </ThemeProvider>
+    <Toaster>
+      <ThemeProvider defaultTheme="system" storageKey="parkwise-theme">
+        <BrowserRouter>
+          <TooltipProvider>
+            <AppInitializer>
+              <App />
+            </AppInitializer>
+          </TooltipProvider>
+        </BrowserRouter>
+      </ThemeProvider>
+    </Toaster>
   </StrictMode>,
 );

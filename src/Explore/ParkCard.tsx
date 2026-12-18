@@ -21,7 +21,7 @@ export interface ParkCardProps {
   id: string;
   name: string;
   state: string;
-  designation?: ParkDesignation;
+  designation?: string | ParkDesignation;
   closed?: boolean;
   imageUrl?: string;
   imageAlt?: string;

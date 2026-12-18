@@ -1,39 +1,47 @@
-﻿export type ParkActivity =
-  | "hiking"
-  | "camping"
-  | "fishing"
-  | "biking"
-  | "wildlife"
-  | "photography";
+﻿import { Address } from "./address";
+import { Image } from "./image";
 
-export type ParkDesignation =
-  | "Park"
-  | "Historical Trail"
-  | "Monument"
-  | "Historic Site"
-  | "Recreation Area"
-  | "Preserve"
-  | "Seashore"
-  | "Memorial";
+export class Park {
+  public id: string = "";
+  public url: string = "";
+  public fullName: string = "";
+  public name: string = "";
+  public designation: string = "";
+  public parkCode: string = "";
+  public description: string = "";
+  public activities: unknown[] = []; // ToDo
+  public states: string = "";
+  public directionsInfo: string = "";
+  public directionsUrl: string = "";
+  public operatingHours: unknown[] = []; // ToDo
+  public addresses: Address[] = [];
+  public images: Image[] = [];
+  public weatherInfo: string = "";
 
-export interface ParkContact {
-  mailingAddress: string[];
-  phone: string;
-}
-
-export interface Park {
-  /** NPS park code, e.g. "yell". Used in the URL. */
-  id: string;
-  /** Full name, e.g. "Yellowstone National Park". */
-  name: string;
-  /** State names for display, e.g. "Idaho, Montana, Wyoming". */
-  state: string;
-  description: string;
-  designation?: ParkDesignation;
-  closed?: boolean;
-  imageUrl?: string;
-  imageAlt?: string;
-  photos?: string[];
-  contact?: ParkContact;
-  activities?: ParkActivity[];
+  constructor(sourceObject?: Record<string, any>) {
+    if (sourceObject) {
+      this.id = sourceObject["id"] || "";
+      this.parkCode = sourceObject["parkCode"] || "";
+      this.fullName = sourceObject["fullName"] || "";
+      this.name = sourceObject["name"] || "";
+      this.designation = sourceObject["designation"] || "";
+      this.description = sourceObject["description"] || "";
+      this.states = sourceObject["states"] || "";
+      this.url = sourceObject["url"] || "";
+      this.directionsInfo = sourceObject["directionsInfo"] || "";
+      this.directionsUrl = sourceObject["directionsUrl"] || "";
+      this.weatherInfo = sourceObject["weatherInfo"] || "";
+      this.activities = sourceObject["activities"] || [];
+      if (sourceObject["addresses"]) {
+        this.addresses = sourceObject["addresses"].map(
+          (address: Record<string, any>) => new Address(address),
+        );
+      }
+      if (sourceObject["images"]) {
+        this.images = sourceObject["images"].map(
+          (image: Record<string, any>) => new Image(image),
+        );
+      }
+    }
+  }
 }

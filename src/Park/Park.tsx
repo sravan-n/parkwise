@@ -1,10 +1,10 @@
 import { Outlet, useParams } from "react-router-dom";
 
-import { getPark } from "@/services/parks";
+import { parkService } from "@/services/ParkService";
 
 export default function Park() {
   const { parkId = "" } = useParams();
-  const park = getPark(parkId);
+  const park = parkService.getParks().find((park) => park.id === parkId);
 
   if (!park) {
     return <p className="text-muted-foreground">Park not found.</p>;

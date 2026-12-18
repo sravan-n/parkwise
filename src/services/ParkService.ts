@@ -1,6 +1,6 @@
 ﻿import { httpClient } from "@/services/http-client";
 import type { NpsListResponse, NpsPark } from "@/services/models/nps";
-import { Park } from "./park/park";
+import { Park } from "./models/park";
 
 
 export class ParkService {
@@ -27,3 +27,5 @@ export class ParkService {
     return this.parksData;
   }
 };
+
+export const parkService = new ParkService();

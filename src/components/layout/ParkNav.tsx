@@ -15,7 +15,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { getPark } from "@/services/parks";
+import { parkService } from "@/services/ParkService";
 
 import NavSearch from "./NavSearch";
 
@@ -29,7 +29,9 @@ const TABS = [
 export default function ParkNav() {
   const { pathname } = useLocation();
   const match = useMatch("/parks/:parkId/*");
-  const park = getPark(match?.params.parkId ?? "");
+  const park = parkService
+    .getParks()
+    .find((park) => park.id === (match?.params.parkId ?? ""));
   const basePath = `/parks/${match?.params.parkId ?? ""}`;
 
   return (
