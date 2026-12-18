@@ -44,7 +44,12 @@ export class LocationService {
           lon: longitude,
           addressdetails: 1,
         },
+        headers: {
+          Accept: "application/json",
+        },
       },
+      // Skip NPS base URL and API headers for the Nominatim request.
+      true,
     );
 
     this.reverseGeocodeResponse = response.data;

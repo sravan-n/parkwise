@@ -1,28 +1,16 @@
 ﻿import httpService from "@/services/HttpService";
-import type { NpsListResponse, NpsPark } from "@/services/models/nps";
+import { NPS_APIS } from "@/services/constants/nps-api";
 import { Park } from "./models/park";
-
-const apiKey = "<API_KEY>";
 
 export class ParkService {
   public parksData: Park[] = [];
-
-  // Hardcoded response
-  async getStubbedParks(): Promise<NpsListResponse<NpsPark>> {
-    const response = await fetch(`${import.meta.env.BASE_URL}nps-response.json`);
-    return response.json();
-  }
 
   /** GET /parks: get parks, stores them in parksData */
   async callParksApi(stateCode?: string): Promise<void> {
     if (this.parksData.length === 0) {
       const response = await httpService.get<{ data?: Record<string, unknown>[] }>(
-        "/parks",
+        NPS_APIS.PARKS,
         {
-          baseURL: "https://developer.nps.gov/api/v1",
-          headers: {
-            "X-Api-Key": apiKey,
-          },
           params: stateCode ? { stateCode } : undefined,
         },
       );
