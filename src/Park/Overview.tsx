@@ -22,9 +22,6 @@ import {
 import activitiesService from "@/services/ActivityService";
 import type { Park } from "@/services/models/park";
 
-// Number of placeholder slides shown until the park has real photos
-const PLACEHOLDER_SLIDES = 3;
-
 export default function Overview() {
   const park = useOutletContext<Park>();
   const photos = park.images
@@ -64,13 +61,13 @@ export default function Overview() {
                   />
                 </CarouselItem>
               ))
-            : Array.from({ length: PLACEHOLDER_SLIDES }, (_, index) => (
-                <CarouselItem key={index}>
+            : (
+                <CarouselItem>
                   <div className="flex aspect-4/3 w-full items-center justify-center rounded-2xl bg-muted text-muted-foreground">
                     <ImageIcon className="size-10" aria-hidden="true" />
                   </div>
                 </CarouselItem>
-              ))}
+              )}
         </CarouselContent>
       </Carousel>
 
