@@ -1,8 +1,5 @@
-﻿import { CircleUserIcon } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+﻿import { Link, useLocation } from "react-router-dom";
 
-import { ModeToggle } from "@/components/mode-toggle";
-import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -11,7 +8,7 @@ import {
 } from "@/components/ui/navigation-menu";
 
 import NavFilters from "./NavFilters";
-import NavSearch from "./NavSearch";
+import NavActions from "./NavActions";
 
 export default function Nav() {
   const { pathname } = useLocation();
@@ -60,11 +57,7 @@ export default function Nav() {
           {pathname === "/" && (
             <NavFilters />
           )}
-          <NavSearch />
-          <ModeToggle />
-          <Button variant="ghost" size="icon" aria-label="Profile">
-            <CircleUserIcon />
-          </Button>
+          <NavActions />
         </div>
       </div>
     </header>

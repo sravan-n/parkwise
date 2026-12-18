@@ -1,23 +1,15 @@
-﻿import { HomeIcon } from "lucide-react";
-import { Link, useLocation, useMatch } from "react-router-dom";
+﻿import { Link, useLocation, useMatch } from "react-router-dom";
 
-import { ModeToggle } from "@/components/mode-toggle";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { parkService } from "@/services/ParkService";
 
-import NavSearch from "./NavSearch";
+import NavActions from "./NavActions";
 
 const TABS = [
   { label: "Overview", path: "" },
@@ -37,29 +29,13 @@ export default function ParkNav() {
   return (
     <header className="sticky top-0 z-50 shrink-0 px-4 sm:px-6 lg:px-8 pt-4">
       <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 glass px-4 py-2">
-        {/* Left: home and park name */}
+        {/* Left: park name */}
         <div className="flex min-w-0 items-center gap-2 justify-self-start">
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Back to Explore"
-                  nativeButton={false}
-                  render={<Link to="/" />}
-                />
-              }
-            >
-              <HomeIcon />
-            </TooltipTrigger>
-            <TooltipContent>Back to Explore</TooltipContent>
-          </Tooltip>
           {park && (
             <div className="flex min-w-0 flex-col">
               <div className="flex min-w-0 items-center gap-2">
                 <span className="truncate text-lg leading-tight font-semibold">
-                  {park.name}
+                  {park.fullName}
                 </span>
                 {park.designation && (
                   <Badge className="shrink-0">{park.designation}</Badge>
@@ -91,10 +67,9 @@ export default function ParkNav() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        {/* Right: search and theme toggle */}
+        {/* Right: home, search and theme toggle */}
         <div className="flex items-center gap-1 justify-self-end">
-          <NavSearch />
-          <ModeToggle />
+          <NavActions />
         </div>
       </div>
     </header>
