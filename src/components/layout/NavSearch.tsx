@@ -10,10 +10,9 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/components/ui/combobox";
-import type { State } from "@/services/models/state";
-import { getStates } from "@/services/states";
+import { STATES, type State } from "@/services/constants/states";
 
-const states = getStates();
+const states = STATES;
 
 export default function NavSearch() {
   const [open, setOpen] = useState(false);

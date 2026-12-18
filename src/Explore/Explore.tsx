@@ -14,14 +14,11 @@ export default function Explore() {
       <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {parks.map((park: Park) => (
           <ParkCard
-            key={park.id}
             id={park.id}
             name={park.name}
             state={park.states}
             designation={park.designation}
-            closed={park.closed}
-            imageUrl={park.imageUrl}
-            imageAlt={park.imageAlt}
+            image={{ url: park.images[0]?.url, alt: park.images[0]?.altText }}
             activities={park.activities}
           />
         ))}

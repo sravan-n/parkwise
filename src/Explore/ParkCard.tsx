@@ -21,7 +21,7 @@ export interface ParkCardProps {
   name: string;
   state: string;
   designation?: string;
-  closed?: boolean;
+  image?: { url: string; alt: string };
   imageUrl?: string;
   imageAlt?: string;
   activities?: string[];
@@ -32,19 +32,17 @@ export default function ParkCard({
   name,
   state,
   designation,
-  closed,
-  imageUrl,
-  imageAlt,
+  image,
   activities,
 }: ParkCardProps) {
   return (
     <Card className="aspect-4/3 w-full min-w-0 max-w-full gap-0 py-0">
       {/* Image: 80% of the card height */}
       <div className="relative min-h-0 flex-4 bg-muted">
-        {imageUrl ? (
+        {image?.url ? (
           <img
-            src={imageUrl}
-            alt={imageAlt ?? name}
+            src={image.url}
+            alt={image.alt ?? name}
             loading="lazy"
             className="size-full object-cover"
           />
@@ -61,12 +59,12 @@ export default function ParkCard({
           </Badge>
         )}
 
-        {/* Closed badge, top-right of the image */}
+        {/* Closed badge, top-right of the image
         {closed && (
           <Badge variant="destructive" className="absolute top-2 right-2">
             Closed
           </Badge>
-        )}
+        )} */}
 
         {/* Optional activity icons, overlaid on the bottom of the image */}
         {activities && activities.length > 0 && (

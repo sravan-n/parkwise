@@ -19,7 +19,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ACTIVITY_ICONS } from "@/lib/activities";
+import activitiesService from "@/services/ActivityService";
 import type { Park } from "@/services/models/park";
 
 // Number of placeholder slides shown until the park has real photos
@@ -27,7 +27,23 @@ const PLACEHOLDER_SLIDES = 3;
 
 export default function Overview() {
   const park = useOutletContext<Park>();
-  const photos = park.photos ?? [];
+  const photos = park.images
+    .map((image) => image.url)
+    .filter((url) => url.length > 0);
+  const mailingAddress =
+    park.addresses.find((address) => address.type === "Mailing") ??
+    park.addresses[0];
+  const addressLines = mailingAddress
+    ? [
+        mailingAddress.line1,
+        mailingAddress.line2,
+        mailingAddress.line3,
+        [mailingAddress.city, mailingAddress.stateCode]
+          .filter(Boolean)
+          .join(", ")
+          .concat(mailingAddress.postalCode ? ` ${mailingAddress.postalCode}` : ""),
+      ].filter((line) => line.trim().length > 0)
+    : [];
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
@@ -44,13 +60,13 @@ export default function Overview() {
                   <img
                     src={src}
                     alt={`${park.name} photo ${index + 1}`}
-                    className="aspect-[4/3] w-full rounded-2xl object-cover"
+                    className="aspect-4/3 w-full rounded-2xl object-cover"
                   />
                 </CarouselItem>
               ))
             : Array.from({ length: PLACEHOLDER_SLIDES }, (_, index) => (
                 <CarouselItem key={index}>
-                  <div className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+                  <div className="flex aspect-4/3 w-full items-center justify-center rounded-2xl bg-muted text-muted-foreground">
                     <ImageIcon className="size-10" aria-hidden="true" />
                   </div>
                 </CarouselItem>
@@ -63,18 +79,13 @@ export default function Overview() {
         <Card size="sm">
           <CardContent>
             <CardDescription className="text-xl leading-relaxed">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-              enim ad minim veniam, quis nostrud exercitation ullamco laboris
-              nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
-              reprehenderit in voluptate velit esse cillum dolore eu fugiat
-              nulla pariatur.
+              {park.description}
             </CardDescription>
 
             {park.activities && park.activities.length > 0 && (
               <ul aria-label="Activities" className="mt-4 flex flex-wrap gap-2">
                 {park.activities.map((activity) => {
-                  const { label, Icon } = ACTIVITY_ICONS[activity];
+                  const Icon = activitiesService.getActivityIcon(activity);
                   return (
                     <li key={activity}>
                       <Tooltip>
@@ -83,9 +94,9 @@ export default function Overview() {
                           className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-muted text-foreground transition-colors hover:bg-muted/70"
                         >
                           <Icon className="size-5" aria-hidden="true" />
-                          <span className="sr-only">{label}</span>
+                          <span className="sr-only">{activity}</span>
                         </TooltipTrigger>
-                        <TooltipContent>{label}</TooltipContent>
+                        <TooltipContent>{activity}</TooltipContent>
                       </Tooltip>
                     </li>
                   );
@@ -95,7 +106,7 @@ export default function Overview() {
           </CardContent>
         </Card>
 
-        {park.contact && (
+        {addressLines.length > 0 && (
           <Card size="sm">
             <CardHeader>
               <CardTitle className="text-lg font-semibold">
@@ -106,19 +117,10 @@ export default function Overview() {
               <div>
                 <p className="font-medium">Mailing Address:</p>
                 <address className="text-muted-foreground not-italic">
-                  {park.contact.mailingAddress.map((line) => (
+                  {addressLines.map((line) => (
                     <div key={line}>{line}</div>
                   ))}
                 </address>
-              </div>
-              <div>
-                <p className="font-medium">Phone:</p>
-                <a
-                  href={`tel:${park.contact.phone}`}
-                  className="text-muted-foreground hover:underline"
-                >
-                  {park.contact.phone}
-                </a>
               </div>
             </CardContent>
           </Card>
