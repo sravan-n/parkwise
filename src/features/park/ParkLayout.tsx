@@ -1,13 +1,12 @@
-﻿import { Outlet, Route, Routes, useParams } from "react-router-dom";
+import { Outlet, Route, Routes } from "react-router-dom";
 
 import { Spinner } from "@/components/ui/spinner";
 
-import { usePark } from "./hooks/usePark";
+import { useStateContext } from "@/context/StateAndParksContext";
 import { PARK_ROUTES } from "./park-routes";
 
 export default function ParkLayout() {
-  const { parkCode = "" } = useParams();
-  const { status, park } = usePark(parkCode);
+  const { parkStatus: status, park } = useStateContext();
 
   if (status === "loading") {
     return (

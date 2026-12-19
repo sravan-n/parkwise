@@ -1,99 +1,86 @@
-import { CircleAlertIcon } from "lucide-react";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
-
-import { Button } from "@/components/ui/button";
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
-import { Spinner } from "@/components/ui/spinner";
+import { useEffect, useState, type ReactNode } from "react";
+import { useMatch } from "react-router-dom";
 import { InitializerService } from "@/services/InitializerService";
-import locationService from "@/services/LocationService";
-import { StateAndParksContext } from "@/context/StateAndParksContext";
-import { parkService } from "@/services/ParkService";
-import type { Park as ParkModel } from "@/services/models/park";
+import { StateAndParksContext, type LoadStatus } from "@/context/StateAndParksContext";
+import type { Park } from "@/services/models/park";
 
-type Status = "loading" | "ready" | "error";
+/** What was loaded for a code (state code or park code), or that loading failed. */
+interface LoadResult<T> {
+  code: string;
+  data?: T;
+  failed?: boolean;
+}
 
+/**
+ * Loads what the current route needs and provides it to the app:
+ * Explore gets the parks for the user's state, a park page gets its park.
+ */
 export default function AppInitializer({ children }: { children: ReactNode }) {
-  const [status, setStatus] = useState<Status>("loading");
+  const parkCode = useMatch("/parks/:parkCode/*")?.params.parkCode ?? "";
   const [locationResolved, setLocationResolved] = useState(false);
   const [stateCode, setStateCode] = useState("");
-  const [parks, setParks] = useState<ParkModel[]>([]);
+  const [parksByState, setParksByState] = useState<LoadResult<Park[]>>();
+  const [park, setPark] = useState<LoadResult<Park>>();
 
-  const run = useCallback(() => {
-    InitializerService.initialize(stateCode)
-      .then(() => {
-        setParks([...parkService.getParks()]);
-        setStatus("ready");
-      })
-      .catch(() => setStatus("error"));
-  }, [stateCode]);
-
+  // Ask for location first, so Explore loads only the user's state.
   useEffect(() => {
-    locationService
-      .getCoordinates()
-      .then((coords) =>
-        locationService.callReverseGeocodeApi(
-          coords.latitude,
-          coords.longitude,
-        ),
-      )
-      .then(() => setStateCode(locationService.getStateCodeFromGeocode() ?? ""))
-      .catch(() => setStateCode(""))
-      .finally(() => setLocationResolved(true));
+    InitializerService.resolveStateCode().then((code) => {
+      setStateCode(code);
+      setLocationResolved(true);
+    });
   }, []);
 
+  // Explore: load the state's parks once location is known. Skipped on park pages.
   useEffect(() => {
-    if (locationResolved) {
-      run();
-    }
-  }, [locationResolved, run]);
-
-  if (status === "ready") {
-    return (
-      <StateAndParksContext.Provider
-        value={{ stateCode, setStateCode, parks, setParks }}
-      >
-        {children}
-      </StateAndParksContext.Provider>
+    if (parkCode || !locationResolved) return;
+    if (parksByState?.code === stateCode && !parksByState.failed) return;
+    let cancelled = false;
+    InitializerService.loadParksByState(stateCode).then(
+      (parks) => !cancelled && setParksByState({ code: stateCode, data: parks }),
+      () => !cancelled && setParksByState({ code: stateCode, failed: true }),
     );
+    return () => {
+      cancelled = true;
+    };
+  }, [parkCode, locationResolved, stateCode, parksByState]);
+
+  // Park page: load the park by its parkCode. No state call is needed.
+  useEffect(() => {
+    if (!parkCode) return;
+    let cancelled = false;
+    InitializerService.loadPark(parkCode).then(
+      (loadedPark) => !cancelled && setPark({ code: parkCode, data: loadedPark }),
+      () => !cancelled && setPark({ code: parkCode, failed: true }),
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [parkCode]);
+
+  let parksStatus: LoadStatus = "loading";
+  if (parksByState?.code === stateCode) {
+    parksStatus = parksByState.failed ? "error" : "ready";
+  }
+
+  let parkStatus: LoadStatus = "loading";
+  if (park?.code === parkCode) {
+    if (park.failed) parkStatus = "error";
+    else if (park.data) parkStatus = "ready";
+    else parkStatus = "not-found";
   }
 
   return (
-    <div className="flex min-h-svh items-center justify-center p-4">
-      {status === "loading" ? (
-        <div className="flex flex-col items-center gap-3 text-muted-foreground">
-          <Spinner className="size-8" />
-          <p className="text-sm">Loading parks...</p>
-        </div>
-      ) : (
-        <Empty>
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <CircleAlertIcon />
-            </EmptyMedia>
-            <EmptyTitle>Couldn't load parks</EmptyTitle>
-            <EmptyDescription>
-              Check your connection and API key, then try again.
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
-            <Button
-              onClick={() => {
-                setStatus("loading");
-                run();
-              }}
-            >
-              Try again
-            </Button>
-          </EmptyContent>
-        </Empty>
-      )}
-    </div>
+    <StateAndParksContext.Provider
+      value={{
+        stateCode,
+        setStateCode,
+        parks: parksByState?.data ?? [],
+        parksStatus,
+        park: parkStatus === "ready" ? park?.data : undefined,
+        parkStatus,
+      }}
+    >
+      {children}
+    </StateAndParksContext.Provider>
   );
 }

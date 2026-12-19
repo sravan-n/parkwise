@@ -1,4 +1,4 @@
-﻿import { Link, useLocation, useMatch } from "react-router-dom";
+import { Link, useLocation, useMatch } from "react-router-dom";
 
 import {
   NavigationMenu,
@@ -6,7 +6,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
-import { usePark } from "./hooks/usePark";
+import { useStateContext } from "@/context/StateAndParksContext";
 
 import Nav from "@/components/layout/Nav";
 import { PARK_ROUTES } from "./park-routes";
@@ -15,7 +15,7 @@ import { PARK_ROUTES } from "./park-routes";
 export default function ParkNav() {
   const { pathname } = useLocation();
   const match = useMatch("/parks/:parkCode/*");
-  const { park } = usePark(match?.params.parkCode ?? "");
+  const { park } = useStateContext();
   const basePath = `/parks/${match?.params.parkCode ?? ""}`;
 
   return (
