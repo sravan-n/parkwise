@@ -1,32 +1,100 @@
 # Parkwise
 
-Parkwise is a web app for discovering parks, saving favorites, and planning trips. The current interface includes Explore and Favorites pages; My Trips is a placeholder for future work.
+Parkwise is a web application for discovering places maintained by the National Park Service—including national parks, trails, seashores, historic sites, monuments, preserves, recreation areas, and other NPS units. It provides park details and alerts, state-based discovery.
 
-## Technology stack
+## Project overview
 
-- **React 19** for the user interface
-- **TypeScript 6** for type checking application code
-- **Vite 8** for development and production builds
-- **React Router 7** for client-side routing
-- **Tailwind CSS 4** and **shadcn/ui** for styling and UI components
-- **Lucide React** for icons
-- **ESLint** for code linting
-- **Vite DevTools** for development-time inspection
+Parkwise is built as a responsive single-page application. Its main areas include:
 
-## Getting started
+- **Explore:** browse NPS-managed places and filter by state.
+- **Park details:** view park overview, alerts, and related park information.
+- **Location-aware behavior:** initialize the Explore experience using the user's state when location access is available.
 
-Install dependencies and start the development server:
+## Project structure
+
+```text
+.
+├── api/
+│   └── nps/
+│       └── [...path].js       # Vercel catch-all proxy for NPS API requests
+├── public/                    # Static public assets
+├── src/
+│   ├── App.tsx                # Application routes/layout composition
+│   ├── AppInitializer.tsx     # Application initialization and shared park state
+│   ├── components/
+│   │   ├── layout/            # Header, footer, navigation, and page layout
+│   │   ├── common/            # Shared application components
+│   │   └── ui/                # Reusable UI primitives
+│   ├── context/               # Shared React context
+│   ├── features/
+│   │   ├── explore/           # Explore pages and park discovery
+│   │   └── park/              # Park detail and alerts
+│   ├── services/              # HTTP, park, alert, location, and initialization services
+│   └── main.tsx               # React entry point
+├── vite.config.js
+├── package.json
+└── README.md
+```
+
+Key source areas:
+
+- `src/AppInitializer.tsx` initializes location/state and loads route-specific park data.
+- `src/context/StateAndParksContext.ts` exposes shared state and park status.
+- `src/services/HttpService.ts` chooses direct or proxied NPS HTTP configuration.
+- `src/services/ParkService.ts`, `AlertsService.ts`, and `LocationService.ts` encapsulate API services.
+- `api/nps/[...path].js` keeps the NPS key server-side in Vercel deployments.
+
+## Technical stack
+
+- **React 19** — component-based UI
+- **TypeScript 6** — application code and type checking
+- **Vite 8** — development server and production builds
+- **React Router 7** — application routing
+- **Axios** — HTTP requests
+- **Tailwind CSS 4** — utility-first styling
+- **shadcn/ui and Base UI** — accessible UI primitives/components
+- **Lucide React** — icons
+- **Vercel Functions** — server-side NPS API proxy
+- **ESLint** — source linting
+
+## Local setup
+
+### Prerequisites
+
+- Node.js and npm
+- An NPS Developer API key
+
+### Install dependencies
 
 ```bash
 npm install
+```
+
+### Run the frontend
+
+```bash
 npm run dev
 ```
+
+The default script starts Vite. Vite alone does not execute Vercel's `api/nps` function.
+
+### Configure NPS access
+
+Set `useLocalProxy` to `true` in `src/services/HttpService.ts`, then replace:
+
+```ts
+const LOCAL_BASE_URL = "<<LOCAL_BASE_URL>>";
+const LOCAL_API_KEY = "<<LOCAL_API_KEY>>";
+```
+
+This mode sends the key directly from browser code to NPS. The key is therefore visible in JavaScript, browser developer tools, and network requests. Use it only for local testing and only with a key that is acceptable to expose.
 
 ## Available scripts
 
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the Vite development server |
-| `npm run build` | Create a production build |
+| `npm run build` | Type-check and create a production build |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run TypeScript type checking |
