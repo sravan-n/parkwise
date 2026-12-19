@@ -6,16 +6,11 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
-import { usePark } from "@/Park/usePark";
+import { usePark } from "./hooks/usePark";
 
 import Nav from "@/components/layout/Nav";
+import { PARK_ROUTES } from "./park-routes";
 
-const TABS = [
-  { label: "Overview", path: "" },
-  { label: "TBD1", path: "tbd1" },
-  { label: "TBD2", path: "tbd2" },
-  { label: "TBD3", path: "tbd3" },
-];
 
 export default function ParkNav() {
   const { pathname } = useLocation();
@@ -44,7 +39,7 @@ export default function ParkNav() {
         {/* Center: park navigation links */}
         <NavigationMenu>
           <NavigationMenuList className="gap-1">
-            {TABS.map((tab) => {
+            {PARK_ROUTES.map((tab) => {
               const to = tab.path ? `${basePath}/${tab.path}` : basePath;
               return (
                 <NavigationMenuItem key={tab.label}>
