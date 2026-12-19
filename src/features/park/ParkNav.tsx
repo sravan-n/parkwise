@@ -6,9 +6,9 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
-import { parkService } from "@/services/ParkService";
+import { usePark } from "@/Park/usePark";
 
-import NavActions from "./NavActions";
+import Nav from "@/components/layout/Nav";
 
 const TABS = [
   { label: "Overview", path: "" },
@@ -19,15 +19,12 @@ const TABS = [
 
 export default function ParkNav() {
   const { pathname } = useLocation();
-  const match = useMatch("/parks/:parkId/*");
-  const park = parkService
-    .getParks()
-    .find((park) => park.id === (match?.params.parkId ?? ""));
-  const basePath = `/parks/${match?.params.parkId ?? ""}`;
+  const match = useMatch("/parks/:parkCode/*");
+  const { park } = usePark(match?.params.parkCode ?? "");
+  const basePath = `/parks/${match?.params.parkCode ?? ""}`;
 
   return (
-    <header className="sticky top-0 z-50 shrink-0 px-4 sm:px-6 lg:px-8 pt-4">
-      <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 glass px-4 py-2">
+    <Nav>
         {/* Left: park name */}
         <div className="flex min-w-0 items-center gap-2 justify-self-start">
           {park && (
@@ -62,12 +59,6 @@ export default function ParkNav() {
             })}
           </NavigationMenuList>
         </NavigationMenu>
-
-        {/* Right: home, search and theme toggle */}
-        <div className="flex items-center gap-1 justify-self-end">
-          <NavActions />
-        </div>
-      </div>
-    </header>
+    </Nav>
   );
 }

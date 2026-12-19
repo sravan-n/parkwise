@@ -1,4 +1,4 @@
-import { MapPinIcon } from "lucide-react";
+﻿import { MapPinIcon } from "lucide-react";
 
 import {
   Select,
@@ -16,7 +16,7 @@ const stateItems = STATES.map((state) => ({
   value: state.key,
 }));
 
-export default function NavFilters() {
+export default function StateFilter() {
   const { stateCode, setStateCode } = useStateContext();
 
   return (

@@ -1,63 +1,56 @@
-﻿import { Link, useLocation } from "react-router-dom";
+﻿import { HomeIcon } from "lucide-react";
+import type { ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
 
+import { ModeToggle } from "@/components/theme/mode-toggle";
+import { Button } from "@/components/ui/button";
 import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-} from "@/components/ui/navigation-menu";
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
-import NavFilters from "./NavFilters";
-import NavActions from "./NavActions";
-
-export default function Nav() {
+/**
+ * Shared navbar shell: sticky header, glass bar and a left | center | right grid.
+ * `children` fill the left and center columns; `actions` are page-specific
+ * items placed in the right column between Home and the theme toggle.
+ */
+export default function Nav({
+  children,
+  actions,
+}: {
+  children: ReactNode;
+  actions?: ReactNode;
+}) {
   const { pathname } = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 shrink-0 px-4 sm:px-6 lg:px-8 pt-4">
-      <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 glass px-4 py-2">
-        {/* Left: title */}
-        <Link to="/" className="justify-self-start text-lg font-semibold">
-          Parkwise
-        </Link>
+    <header className="sticky top-0 z-50 shrink-0 px-4 pt-4 sm:px-6 lg:px-8">
+      <div className="glass grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-2">
+        {children}
 
-        {/* Center: navigation links */}
-        <NavigationMenu>
-          <NavigationMenuList className="gap-1">
-            <NavigationMenuItem>
-              <NavigationMenuLink
-                active={pathname === "/" || pathname.startsWith("/parks")}
-                render={<Link to="/" />}
-              >
-                Explore
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-            {/* <NavigationMenuItem>
-              <NavigationMenuLink
-                active={pathname === "/favorites"}
-                render={<Link to="/favorites" />}
-              >
-                Favorites
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuLink
-                aria-disabled="true"
-                className="pointer-events-none text-muted-foreground"
-                tabIndex={-1}
-              >
-                My Trips
-              </NavigationMenuLink>
-            </NavigationMenuItem> */}
-          </NavigationMenuList>
-        </NavigationMenu>
-
-        {/* Right: filters (home only), search, theme toggle and profile */}
+        {/* Right: home (not on Explore), page actions, theme toggle */}
         <div className="flex items-center gap-1 justify-self-end">
-          {pathname === "/" && (
-            <NavFilters />
+          {pathname !== "/" && (
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Back to Explore"
+                    nativeButton={false}
+                    render={<Link to="/" />}
+                  />
+                }
+              >
+                <HomeIcon />
+              </TooltipTrigger>
+              <TooltipContent>Back to Explore</TooltipContent>
+            </Tooltip>
           )}
-          <NavActions />
+          {actions}
+          <ModeToggle />
         </div>
       </div>
     </header>

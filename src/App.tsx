@@ -4,8 +4,8 @@ import { useMatch } from "react-router-dom";
 import ChatBot from "@/components/layout/ChatBot";
 import Footer from "@/components/layout/Footer";
 import Main from "@/components/layout/Main";
-import Nav from "@/components/layout/Nav";
-import ParkNav from "@/components/layout/ParkNav";
+import ExploreNav from "@/features/explore/ExploreNav";
+import ParkNav from "@/features/park/ParkNav";
 import { InitializerService } from "@/services/InitializerService";
 import { parkService } from "@/services/ParkService";
 import { useStateContext } from "@/context/StateAndParksContext";
@@ -28,7 +28,7 @@ function App() {
       {isParkRoute ? (
         <ParkNav />
       ) : (
-        <Nav />
+        <ExploreNav />
       )}
       <Main />
       {isHomeRoute && <Footer />}

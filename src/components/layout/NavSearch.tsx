@@ -1,4 +1,5 @@
-﻿import { SearchIcon } from "lucide-react";
+﻿// TODO: Search is on hold and not used anywhere. Re-wire it into a navbar (e.g. via Nav `actions`) when we pick it up.
+import { SearchIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";

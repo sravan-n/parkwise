@@ -1,8 +1,8 @@
-import ParkCard from "./ParkCard";
-import Welcome from "./Welcome";
+﻿import ParkCard from "./ParkCard";
+import Welcome from "@/features/explore/Welcome";
 import { useStateContext } from "@/context/StateAndParksContext";
 
-export default function Explore() {
+export default function ExploreLayout() {
   const { stateCode, parks } = useStateContext();
   const filteredParks = stateCode
     ? parks.filter((park) =>
@@ -21,7 +21,7 @@ export default function Explore() {
         {filteredParks.map((park) => (
           <ParkCard
             key={park.id}
-            id={park.id}
+            parkCode={park.parkCode}
             name={park.name}
             state={park.states}
             designation={park.designation}

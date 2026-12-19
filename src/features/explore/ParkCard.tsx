@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/card";
 
 export interface ParkCardProps {
-  id: string;
+  parkCode: string;
   name: string;
   state: string;
   designation?: string;
@@ -22,7 +22,7 @@ export interface ParkCardProps {
 }
 
 export default function ParkCard({
-  id,
+  parkCode,
   name,
   state,
   designation,
@@ -67,7 +67,7 @@ export default function ParkCard({
           size="sm"
           className="shrink-0"
           nativeButton={false}
-          render={<Link to={`/parks/${id}`} />}
+          render={<Link to={`/parks/${parkCode}`} />}
         >
           Explore
         </Button>
