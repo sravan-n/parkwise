@@ -1,6 +1,8 @@
 const BASE_URL = "https://developer.nps.gov/api/v1";
 
 export default async function handler(request, response) {
+  console.log(request.query);
+
   if (request.method !== "GET") {
     response.setHeader("Allow", "GET");
     return response.status(405).json({ error: "Method not allowed." });
