@@ -1,4 +1,5 @@
 ﻿import { Address } from "./address";
+import { Contacts } from "./contacts";
 import { Image } from "./image";
 
 export class Park {
@@ -15,6 +16,7 @@ export class Park {
   public directionsUrl: string = "";
   public operatingHours: unknown[] = []; // ToDo
   public addresses: Address[] = [];
+  public contacts: Contacts = new Contacts();
   public images: Image[] = [];
   public weatherInfo: string = "";
 
@@ -41,6 +43,7 @@ export class Park {
           (address: Record<string, any>) => new Address(address),
         );
       }
+      this.contacts = new Contacts(sourceObject["contacts"]);
       if (sourceObject["images"]) {
         this.images = sourceObject["images"].map(
           (image: Record<string, any>) => new Image(image),

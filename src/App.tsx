@@ -14,6 +14,7 @@ import "./App.css";
 
 function App() {
   const isParkRoute = useMatch("/parks/*") !== null;
+  const isHomeRoute = useMatch("/") !== null;
   const { stateCode, setParks } = useStateContext();
 
   useEffect(() => {
@@ -30,8 +31,8 @@ function App() {
         <Nav />
       )}
       <Main />
-      <Footer />
-      <ChatBot />
+      {isHomeRoute && <Footer />}
+      {/* <ChatBot /> */}
     </div>
   );
 }

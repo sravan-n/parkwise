@@ -1,6 +1,5 @@
 ﻿import { Link, useLocation, useMatch } from "react-router-dom";
 
-import { Badge } from "@/components/ui/badge";
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -37,9 +36,6 @@ export default function ParkNav() {
                 <span className="truncate text-lg leading-tight font-semibold">
                   {park.fullName}
                 </span>
-                {park.designation && (
-                  <Badge className="shrink-0">{park.designation}</Badge>
-                )}
               </div>
               <span className="truncate text-xs text-muted-foreground">
                 {park.states}

@@ -9,12 +9,6 @@ import {
   CardFooter,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import activitiesService from "@/services/ActivityService";
 
 export interface ParkCardProps {
   id: string;
@@ -54,43 +48,11 @@ export default function ParkCard({
 
         {/* Optional designation badge, top-left of the image */}
         {designation && (
-          <Badge variant="outline" className="absolute top-2 left-2">
+          <Badge variant="secondary" className="absolute top-2 left-2">
             {designation}
           </Badge>
         )}
-
-        {/* Closed badge, top-right of the image
-        {closed && (
-          <Badge variant="destructive" className="absolute top-2 right-2">
-            Closed
-          </Badge>
-        )} */}
-
-        {/* Optional activity icons, overlaid on the bottom of the image
-        {activities && activities.length > 0 && (
-          <ul
-            aria-label="Activities"
-            className="absolute inset-x-2 bottom-2 flex flex-wrap gap-1.5"
-          >
-            {activities.map((activity) => {
-              const Icon = activitiesService.getActivityIcon(activity);
-              return (
-                <li key={activity}>
-                  <Tooltip>
-                    <TooltipTrigger
-                      render={<span tabIndex={0} />}
-                      className="flex size-7 cursor-pointer items-center justify-center rounded-full bg-background/70 text-foreground shadow-sm ring-1 ring-black/5 backdrop-blur-md transition-colors hover:bg-background/90"
-                    >
-                      <Icon className="size-4" aria-hidden="true" />
-                      <span className="sr-only">{activity}</span>
-                    </TooltipTrigger>
-                    <TooltipContent>{activity}</TooltipContent>
-                  </Tooltip>
-                </li>
-              );
-            })}
-          </ul>
-        )} */}
+  
       </div>
 
       {/* Footer: 20% of the card height. Name and state left, button right */}
