@@ -28,6 +28,16 @@ export default defineConfig([
     },
   },
   {
+    files: ['api/**/*.js'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+        fetch: 'readonly',
+        process: 'readonly',
+      },
+    },
+  },
+  {
     files: ['src/services/park/**/*.ts'],
     rules: {
       '@typescript-eslint/no-explicit-any': 'off',

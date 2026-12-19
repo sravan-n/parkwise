@@ -1,10 +1,8 @@
 import axios, { type AxiosInstance, type AxiosRequestConfig } from "axios";
 
 import { toast } from "@/components/ui/toast";
-import { NPS_API_BASE_URL } from "@/services/constants/nps-api";
 
-// DONT Commit API Key
-const NPS_API_KEY = "<API_KEY>";
+const NPS_PROXY_BASE_URL = "/api/nps";
 
 export class HttpService {
   private readonly client: AxiosInstance;
@@ -40,11 +38,10 @@ export class HttpService {
   /**
    * Sends an HTTP GET request.
    *
-   * By default, the request is configured for the NPS API and includes the
-   * NPS base URL and API key.
+   * By default, the request is sent through the NPS Vercel proxy.
    *
    * Set `skipNps` to `true` for requests to another API. In that case, no NPS
-   * base URL or API key is added; caller-provided URL and configuration are used.
+   * proxy base URL is added; caller-provided URL and configuration are used.
    */
   get<T>(url: string, config?: AxiosRequestConfig, skipNps = false) {
     if (skipNps) {
@@ -52,13 +49,8 @@ export class HttpService {
     }
 
     return this.client.get<T>(url, {
-      baseURL: NPS_API_BASE_URL,
+      baseURL: NPS_PROXY_BASE_URL,
       ...config,
-      headers: {
-        accept: "application/json",
-        "X-Api-Key": NPS_API_KEY,
-        ...config?.headers,
-      },
     });
   }
 }
