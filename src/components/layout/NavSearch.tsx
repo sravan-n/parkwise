@@ -1,4 +1,5 @@
-﻿import { SearchIcon } from "lucide-react";
+﻿// TODO: Search is on hold and not used anywhere. Re-wire it into a navbar (e.g. via Nav `actions`) when we pick it up.
+import { SearchIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -10,10 +11,9 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/components/ui/combobox";
-import type { State } from "@/services/models/state";
-import { getStates } from "@/services/states";
+import { STATES, type State } from "@/services/constants/states";
 
-const states = getStates();
+const states = STATES;
 
 export default function NavSearch() {
   const [open, setOpen] = useState(false);

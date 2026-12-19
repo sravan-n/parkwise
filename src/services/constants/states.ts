@@ -1,6 +1,9 @@
-import type { State } from "@/services/models/state";
+export interface State {
+  key: string;
+  value: string;
+}
 
-const STATES: State[] = [
+export const STATES: State[] = [
   { key: "AL", value: "Alabama" },
   { key: "AK", value: "Alaska" },
   { key: "AZ", value: "Arizona" },
@@ -52,7 +55,3 @@ const STATES: State[] = [
   { key: "WI", value: "Wisconsin" },
   { key: "WY", value: "Wyoming" },
 ];
-
-export function getStates(): State[] {
-  return STATES;
-}

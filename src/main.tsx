@@ -1,10 +1,12 @@
-import { StrictMode } from "react";
+﻿import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App";
 import { BrowserRouter } from "react-router-dom";
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from "@/components/theme/theme-provider";
+import AppInitializer from "./AppInitializer";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "@/components/ui/toast";
 
 const rootElement = document.getElementById("root");
 
@@ -14,12 +16,16 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <ThemeProvider defaultTheme="system" storageKey="parkwise-theme">
-      <BrowserRouter>
-        <TooltipProvider>
-          <App />
-        </TooltipProvider>
-      </BrowserRouter>
-    </ThemeProvider>
+    <Toaster>
+      <ThemeProvider defaultTheme="system" storageKey="parkwise-theme">
+        <BrowserRouter>
+          <TooltipProvider>
+            <AppInitializer>
+              <App />
+            </AppInitializer>
+          </TooltipProvider>
+        </BrowserRouter>
+      </ThemeProvider>
+    </Toaster>
   </StrictMode>,
 );
