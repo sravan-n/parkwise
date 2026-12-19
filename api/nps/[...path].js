@@ -1,7 +1,8 @@
 const BASE_URL = "https://developer.nps.gov/api/v1";
 
 export default async function handler(request, response) {
-  console.log(request.query);
+  console.log("request.query:", JSON.stringify(request.query));
+  console.log("request.url:", request.url);
 
   if (request.method !== "GET") {
     response.setHeader("Allow", "GET");
