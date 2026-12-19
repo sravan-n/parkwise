@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import UnderConstruction from "@/components/common/UnderConstruction";
 
+import Alerts from "./Alerts";
 import Overview from "./Overview";
 
 export interface ParkRoute {
@@ -16,7 +17,7 @@ export interface ParkRoute {
 /** Park tabs: one entry adds both the route and its navbar link. */
 export const PARK_ROUTES: ParkRoute[] = [
   { label: "Overview", path: "", element: <Overview /> },
-  { label: "TBD1", path: "tbd1", element: <UnderConstruction /> },
+  { label: "Alerts", path: "alerts", element: <Alerts /> },
   { label: "TBD2", path: "tbd2", element: <UnderConstruction /> },
   { label: "TBD3", path: "tbd3", element: <UnderConstruction /> },
 ];
