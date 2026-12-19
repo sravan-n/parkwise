@@ -2,10 +2,16 @@ import axios, { type AxiosInstance, type AxiosRequestConfig } from "axios";
 
 import { toast } from "@/components/ui/toast";
 
-const NPS_PROXY_BASE_URL = "/api/nps";
+const PROXY_BASE_URL = "/api/nps";
+
+// Local development: set useLocalProxy to true and add the NPS API base URL
+// and key below. When useLocalProxy is false, requests use the Vercel proxy.
+const LOCAL_BASE_URL = "<<LOCAL_BASE_URL>>";
+const LOCAL_API_KEY = "<<LOCAL_API_KEY>>";
 
 export class HttpService {
   private readonly client: AxiosInstance;
+  private readonly useLocalProxy: boolean = false;
 
   constructor(config?: AxiosRequestConfig) {
     this.client = axios.create({
@@ -48,8 +54,20 @@ export class HttpService {
       return this.client.get<T>(url, config);
     }
 
+    if (this.useLocalProxy) {
+      return this.client.get<T>(url, {
+        baseURL: LOCAL_BASE_URL,
+        ...config,
+        headers: {
+          accept: "application/json",
+          "X-Api-Key": LOCAL_API_KEY,
+          ...config?.headers,
+        },
+      });
+    }
+
     return this.client.get<T>(url, {
-      baseURL: NPS_PROXY_BASE_URL,
+      baseURL: PROXY_BASE_URL,
       ...config,
     });
   }
