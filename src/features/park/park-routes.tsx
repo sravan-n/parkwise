@@ -18,6 +18,6 @@ export interface ParkRoute {
 export const PARK_ROUTES: ParkRoute[] = [
   { label: "Overview", path: "", element: <Overview /> },
   { label: "Alerts", path: "alerts", element: <Alerts /> },
-  { label: "TBD2", path: "tbd2", element: <UnderConstruction /> },
-  { label: "TBD3", path: "tbd3", element: <UnderConstruction /> },
+  // { label: "TBD2", path: "tbd2", element: <UnderConstruction /> },
+  // { label: "TBD3", path: "tbd3", element: <UnderConstruction /> },
 ];
