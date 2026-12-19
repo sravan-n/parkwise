@@ -1,4 +1,5 @@
 import { useMatch } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 
 import ChatBot from "@/components/layout/ChatBot";
 import Footer from "@/components/layout/Footer";
@@ -22,6 +23,7 @@ function App() {
       <Main />
       {isHomeRoute && <Footer />}
       {/* <ChatBot /> */}
+      <Analytics />
     </div>
   );
 }
