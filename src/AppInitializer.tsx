@@ -9,6 +9,7 @@ interface LoadResult<T> {
   code: string;
   data?: T;
   failed?: boolean;
+  loading?: boolean;
 }
 
 /**
@@ -33,8 +34,8 @@ export default function AppInitializer({ children }: { children: ReactNode }) {
   // Explore: load the state's parks once location is known. Skipped on park pages.
   useEffect(() => {
     if (parkCode || !locationResolved) return;
-    if (parksByState?.code === stateCode && !parksByState.failed) return;
     let cancelled = false;
+    setParksByState({ code: stateCode, loading: true });
     InitializerService.loadParksByState(stateCode).then(
       (parks) => !cancelled && setParksByState({ code: stateCode, data: parks }),
       () => !cancelled && setParksByState({ code: stateCode, failed: true }),
@@ -42,7 +43,7 @@ export default function AppInitializer({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [parkCode, locationResolved, stateCode, parksByState]);
+  }, [parkCode, locationResolved, stateCode]);
 
   // Park page: load the park by its parkCode. No state call is needed.
   useEffect(() => {
@@ -59,7 +60,8 @@ export default function AppInitializer({ children }: { children: ReactNode }) {
 
   let parksStatus: LoadStatus = "loading";
   if (parksByState?.code === stateCode) {
-    parksStatus = parksByState.failed ? "error" : "ready";
+    if (parksByState.failed) parksStatus = "error";
+    else if (!parksByState.loading) parksStatus = "ready";
   }
 
   let parkStatus: LoadStatus = "loading";
