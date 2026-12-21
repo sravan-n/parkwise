@@ -20,15 +20,22 @@ export default function StateFilter() {
   const { stateCode, setStateCode } = useStateContext();
 
   return (
-    <div className="hidden items-center gap-2 lg:flex">
+    <div className="flex items-center gap-2">
       <Select
         items={stateItems}
         value={stateCode}
         onValueChange={(value) => setStateCode(value ?? "")}
       >
-        <SelectTrigger size="sm" aria-label="State" className="w-40">
+        <SelectTrigger
+          size="sm"
+          aria-label="State"
+          className="w-14 justify-between px-2 sm:w-32 sm:px-3 lg:w-40"
+        >
           <MapPinIcon />
-          <SelectValue placeholder="Select a state" />
+          <span className="sm:hidden">{stateCode || "All"}</span>
+          <span className="hidden sm:inline">
+            <SelectValue placeholder="Select a state" />
+          </span>
         </SelectTrigger>
         <SelectContent className="max-h-80">
           {stateItems.map((state) => (
