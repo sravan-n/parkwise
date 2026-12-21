@@ -30,7 +30,7 @@ export default function ParkNav() {
                   {park.fullName}
                 </span>
               </div>
-            <span className="hidden truncate text-xs text-muted-foreground sm:block">
+            <span className="text-xs wrap-break-words text-muted-foreground">
                 {park.states}
               </span>
             </div>
