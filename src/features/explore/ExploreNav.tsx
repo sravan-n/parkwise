@@ -16,8 +16,16 @@ export default function ExploreNav() {
   return (
     <Nav actions={pathname === "/" && <StateFilter />}>
       {/* Left: title */}
-      <Link to="/" className="justify-self-start text-lg font-semibold">
-        Parkwise
+      <Link
+        to="/"
+        className="flex items-center gap-1 justify-self-start text-lg font-semibold"
+      >
+        <img
+          src="/logo.png"
+          alt=""
+          className="h-6 w-9 object-contain sm:h-8 sm:w-12"
+        />
+        <span>Parkwise</span>
       </Link>
 
       {/* Center: navigation links */}
