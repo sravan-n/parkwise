@@ -29,9 +29,10 @@ export default function StateFilter() {
         <SelectTrigger
           size="sm"
           aria-label="State"
-          className="w-14 justify-between px-2 sm:w-32 sm:px-3 lg:w-40"
+          chevronClassName="size-3 sm:size-4"
+          className="w-20 justify-between gap-1 px-2 text-xs sm:w-32 sm:px-3 sm:text-sm lg:w-40 [&_svg]:size-3 sm:[&_svg]:size-4"
         >
-          <MapPinIcon />
+          <MapPinIcon className="size-3 sm:size-4" />
           <span className="sm:hidden">{stateCode || "All"}</span>
           <span className="hidden sm:inline">
             <SelectValue placeholder="Select a state" />
