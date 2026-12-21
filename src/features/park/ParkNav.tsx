@@ -1,4 +1,5 @@
 import { Link, useLocation, useMatch } from "react-router-dom";
+import { NewspaperIcon, TriangleAlertIcon } from "lucide-react";
 
 import {
   NavigationMenu,
@@ -21,15 +22,15 @@ export default function ParkNav() {
   return (
     <Nav>
         {/* Left: park name */}
-        <div className="flex min-w-0 items-center gap-2 justify-self-start">
+      <div className="flex min-w-0 max-w-full items-center gap-2 justify-self-start">
           {park && (
             <div className="flex min-w-0 flex-col">
               <div className="flex min-w-0 items-center gap-2">
-                <span className="truncate text-lg leading-tight font-semibold">
+              <span className="text-sm leading-tight font-semibold break-words sm:text-lg">
                   {park.fullName}
                 </span>
               </div>
-              <span className="truncate text-xs text-muted-foreground">
+            <span className="hidden truncate text-xs text-muted-foreground sm:block">
                 {park.states}
               </span>
             </div>
@@ -46,8 +47,16 @@ export default function ParkNav() {
                   <NavigationMenuLink
                     active={pathname === to}
                     render={<Link to={to} />}
+                    aria-label={tab.label}
                   >
-                    {tab.label}
+                    <span className="flex items-center gap-1.5">
+                      {tab.label === "Alerts" ? (
+                        <TriangleAlertIcon aria-hidden="true" />
+                      ) : (
+                        <NewspaperIcon aria-hidden="true" />
+                      )}
+                      <span className="hidden sm:inline">{tab.label}</span>
+                    </span>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
               );
