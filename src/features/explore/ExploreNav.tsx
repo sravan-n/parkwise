@@ -1,4 +1,5 @@
 ﻿import { Link, useLocation } from "react-router-dom";
+import { BinocularsIcon } from "lucide-react";
 
 import Nav from "@/components/layout/Nav";
 import StateFilter from "./StateFilter";
@@ -26,8 +27,12 @@ export default function ExploreNav() {
             <NavigationMenuLink
               active={pathname === "/" || pathname.startsWith("/parks")}
               render={<Link to="/" />}
+              aria-label="Explore"
             >
-              Explore
+              <span className="flex items-center gap-1.5">
+                <BinocularsIcon aria-hidden="true" />
+                <span className="hidden sm:inline">Explore</span>
+              </span>
             </NavigationMenuLink>
           </NavigationMenuItem>
         </NavigationMenuList>

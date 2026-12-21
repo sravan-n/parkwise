@@ -26,7 +26,7 @@ export default function ParkNav() {
           {park && (
             <div className="flex min-w-0 flex-col">
               <div className="flex min-w-0 items-center gap-2">
-              <span className="text-sm leading-tight font-semibold break-words sm:text-lg">
+              <span className="text-sm leading-tight font-semibold wrap-break-words sm:text-lg">
                   {park.fullName}
                 </span>
               </div>

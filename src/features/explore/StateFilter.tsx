@@ -38,7 +38,7 @@ export default function StateFilter() {
             <SelectValue placeholder="Select a state" />
           </span>
         </SelectTrigger>
-        <SelectContent className="max-h-80">
+        <SelectContent align="start" sideOffset={8} className="max-h-80">
           {stateItems.map((state) => (
             <SelectItem key={state.value} value={state.value}>
               {state.label}
