@@ -8,11 +8,6 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import activitiesService from "@/services/ActivityService";
 import type { Park } from "@/services/models/park";
 
@@ -111,21 +106,18 @@ export default function Overview() {
           {park.activities.length > 0 && (
             <section className="flex flex-col gap-2">
               <h2 className="text-lg font-semibold">Activities</h2>
-              <ul aria-label="Activities" className="flex flex-wrap gap-2">
+              <ul
+                aria-label="Activities"
+                className="grid grid-cols-2 gap-x-3 gap-y-1 md:grid-cols-3 lg:grid-cols-4"
+              >
                 {park.activities.map((activity) => {
                   const Icon = activitiesService.getActivityIcon(activity);
                   return (
-                    <li key={activity}>
-                      <Tooltip>
-                        <TooltipTrigger
-                          render={<span tabIndex={0} />}
-                          className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-muted text-foreground transition-colors hover:bg-muted/70"
-                        >
-                          <Icon className="size-5" aria-hidden="true" />
-                          <span className="sr-only">{activity}</span>
-                        </TooltipTrigger>
-                        <TooltipContent>{activity}</TooltipContent>
-                      </Tooltip>
+                    <li key={activity} className="min-w-0">
+                      <div className="flex min-h-11 min-w-0 items-center gap-2 rounded-md px-1.5 py-1.5 text-sm text-foreground">
+                        <Icon className="size-5 shrink-0" aria-hidden="true" />
+                        <span className="min-w-0 leading-tight">{activity}</span>
+                      </div>
                     </li>
                   );
                 })}
