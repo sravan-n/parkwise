@@ -110,17 +110,21 @@ export default function Overview() {
                 aria-label="Activities"
                 className="grid grid-cols-2 gap-x-3 gap-y-1 md:grid-cols-3 lg:grid-cols-4"
               >
-                {park.activities.map((activity) => {
-                  const Icon = activitiesService.getActivityIcon(activity);
-                  return (
-                    <li key={activity} className="min-w-0">
-                      <div className="flex min-h-11 min-w-0 items-center gap-2 rounded-md px-1.5 py-1.5 text-sm text-foreground">
-                        <Icon className="size-5 shrink-0" aria-hidden="true" />
-                        <span className="min-w-0 leading-tight">{activity}</span>
-                      </div>
-                    </li>
-                  );
-                })}
+                {[...new Set(park.activities)]
+                  .sort((a, b) => a.localeCompare(b))
+                  .map((activity) => {
+                    const Icon = activitiesService.getActivityIcon(activity);
+                    return (
+                      <li key={activity} className="min-w-0">
+                        <div className="flex min-h-11 min-w-0 items-center gap-2 rounded-md px-1.5 py-1.5 text-sm text-foreground">
+                          <Icon className="size-5 shrink-0" aria-hidden="true" />
+                          <span className="min-w-0 leading-tight">
+                            {activity}
+                          </span>
+                        </div>
+                      </li>
+                    );
+                  })}
               </ul>
             </section>
           )}
