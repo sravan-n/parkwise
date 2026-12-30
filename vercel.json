@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/parks/:parkCode",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/parks/:parkCode/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}
