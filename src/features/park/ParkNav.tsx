@@ -55,7 +55,15 @@ export default function ParkNav() {
                       ) : (
                         <NewspaperIcon aria-hidden="true" />
                       )}
-                      <span className="hidden sm:inline">{tab.label}</span>
+                      <span
+                        className={
+                          pathname === to
+                            ? "inline"
+                            : "hidden sm:inline"
+                        }
+                      >
+                        {tab.label}
+                      </span>
                     </span>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
