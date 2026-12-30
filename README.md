@@ -1,12 +1,12 @@
 # Parkwise
 
-Parkwise is a web application for discovering places maintained by the National Park Service—including national parks, trails, seashores, historic sites, monuments, preserves, recreation areas, and other NPS units. It provides park details and alerts, state-based discovery.
+Parkwise is a web application for discovering places maintained by the National Park Service—including national parks, trails, seashores, historic sites, monuments, preserves, recreation areas, and other NPS units. It provides park details and alerts, state-based discovery, and search by park name.
 
 ## Project overview
 
 Parkwise is built as a responsive single-page application. Its main areas include:
 
-- **Explore:** browse NPS-managed places and filter by state.
+- **Explore:** browse NPS-managed places, filter by state, and search by park name.
 - **Park details:** view park overview, alerts, and related park information.
 - **Location-aware behavior:** initialize the Explore experience using the user's state when location access is available.
 
@@ -27,9 +27,9 @@ Parkwise is built as a responsive single-page application. Its main areas includ
 │   │   └── ui/                # Reusable UI primitives
 │   ├── context/               # Shared React context
 │   ├── features/
-│   │   ├── explore/           # Explore pages and park discovery
+│   │   ├── explore/           # Explore pages, state filter, and park search
 │   │   └── park/              # Park detail and alerts
-│   ├── services/              # HTTP, park, alert, location, and initialization services
+│   ├── services/              # HTTP, park, alert, location, and initialization services, plus models and constants
 │   └── main.tsx               # React entry point
 ├── vite.config.js
 ├── package.json
@@ -40,8 +40,9 @@ Key source areas:
 
 - `src/AppInitializer.tsx` initializes location/state and loads route-specific park data.
 - `src/context/StateAndParksContext.ts` exposes shared state and park status.
-- `src/services/HttpService.ts` chooses direct or proxied NPS HTTP configuration.
-- `src/services/ParkService.ts`, `AlertsService.ts`, and `LocationService.ts` encapsulate API services.
+- `src/features/explore/ParkSearch.tsx` is the navbar park search. It reads the park names from `ParkService` and does not use the shared context.
+- `src/services/HttpService.ts` chooses direct or proxied NPS HTTP configuration. It also shares one request between identical GET calls (same URL and query params) that are in flight at the same time.
+- `src/services/ParkService.ts`, `AlertsService.ts`, and `LocationService.ts` encapsulate API services. `ParkService.callParkNamesApi()` loads the name and code of every park (`GET /parks?limit=500`) for search.
 - `api/nps/[...path].js` keeps the NPS key server-side in Vercel deployments.
 
 ## Technical stack
