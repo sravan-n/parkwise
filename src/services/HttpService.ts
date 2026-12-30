@@ -1,4 +1,8 @@
-import axios, { type AxiosInstance, type AxiosRequestConfig } from "axios";
+import axios, {
+  type AxiosInstance,
+  type AxiosRequestConfig,
+  type AxiosResponse,
+} from "axios";
 
 import { toast } from "@/components/ui/toast";
 
@@ -12,6 +16,8 @@ const LOCAL_API_KEY = "<<LOCAL_API_KEY>>";
 export class HttpService {
   private readonly client: AxiosInstance;
   private readonly useLocalProxy: boolean = false;
+  // GET requests still running, by request key, so identical calls share one request
+  private readonly inFlight = new Map<string, Promise<AxiosResponse>>();
 
   constructor(config?: AxiosRequestConfig) {
     this.client = axios.create({
@@ -50,26 +56,32 @@ export class HttpService {
    * proxy base URL is added; caller-provided URL and configuration are used.
    */
   get<T>(url: string, config?: AxiosRequestConfig, skipNps = false) {
-    if (skipNps) {
-      return this.client.get<T>(url, config);
+    let requestConfig: AxiosRequestConfig = { ...config };
+
+    if (!skipNps) {
+      requestConfig = this.useLocalProxy
+        ? {
+            baseURL: LOCAL_BASE_URL,
+            ...config,
+            headers: {
+              accept: "application/json",
+              "X-Api-Key": LOCAL_API_KEY,
+              ...config?.headers,
+            },
+          }
+        : { baseURL: PROXY_BASE_URL, ...config };
     }
 
-    if (this.useLocalProxy) {
-      return this.client.get<T>(url, {
-        baseURL: LOCAL_BASE_URL,
-        ...config,
-        headers: {
-          accept: "application/json",
-          "X-Api-Key": LOCAL_API_KEY,
-          ...config?.headers,
-        },
-      });
-    }
+    // Same URL (with query string) already in flight: share that request.
+    const key = `${skipNps}:${this.client.getUri({ ...requestConfig, url })}`;
+    const pending = this.inFlight.get(key);
+    if (pending) return pending as Promise<AxiosResponse<T>>;
 
-    return this.client.get<T>(url, {
-      baseURL: PROXY_BASE_URL,
-      ...config,
+    const request = this.client.get<T>(url, requestConfig).finally(() => {
+      this.inFlight.delete(key);
     });
+    this.inFlight.set(key, request);
+    return request;
   }
 }
 

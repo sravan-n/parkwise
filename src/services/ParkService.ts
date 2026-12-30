@@ -1,13 +1,13 @@
 import httpService from "@/services/HttpService";
 import { NPS_APIS } from "@/services/constants/nps-api";
 import { Park } from "./models/park";
+import { ParkName } from "./models/park-name";
 
 export class ParkService {
   public parksData: Park[] = [];
   public loadedCode = "";
-  // The request in progress, shared by callers asking for the same code
-  private pendingCode = "";
-  private pendingRequest?: Promise<void>;
+  /** Name and code of every park, for search */
+  public parkNames: ParkName[] = [];
 
   /** GET /parks: get all parks, parks by state, or one park, stores them in parksData */
   async callParksApi(type?: "state" | "park", code?: string): Promise<void> {
@@ -24,20 +24,13 @@ export class ParkService {
     }
 
     if (this.parksData.length > 0 && this.loadedCode === requestedCode) return;
-    if (this.pendingRequest && this.pendingCode === requestedCode) return this.pendingRequest;
 
-    const request = httpService
-      .get<{ data?: Record<string, unknown>[] }>(NPS_APIS.PARKS, { params })
-      .then((response) => {
-        this.parksData = (response.data.data ?? []).map((item) => new Park(item));
-        this.loadedCode = requestedCode;
-      })
-      .finally(() => {
-        if (this.pendingRequest === request) this.pendingRequest = undefined;
-      });
-    this.pendingCode = requestedCode;
-    this.pendingRequest = request;
-    return request;
+    const response = await httpService.get<{ data?: Record<string, unknown>[] }>(
+      NPS_APIS.PARKS,
+      { params },
+    );
+    this.parksData = (response.data.data ?? []).map((item) => new Park(item));
+    this.loadedCode = requestedCode;
   }
   
   /** Finds the parks for a state in parksData; calls callParksApi with the stateCode if they aren't there. */
@@ -59,6 +52,23 @@ export class ParkService {
   }
   public getParks(): Park[] {
     return this.parksData;
+  }
+
+  /** GET /parks?limit=500: stores the name and code of every park in parkNames */
+  async callParkNamesApi(): Promise<void> {
+    if (this.parkNames.length > 0) return;
+    const response = await httpService.get<{ data?: Record<string, unknown>[] }>(
+      NPS_APIS.PARKS,
+      { params: { limit: 500 } },
+    );
+    // A parkCode is required to open a park, so parks without one are dropped
+    this.parkNames = (response.data.data ?? [])
+      .map((item) => new ParkName(item))
+      .filter((park) => park.parkCode);
+  }
+
+  public getParkNames(): ParkName[] {
+    return this.parkNames;
   }
 }
 
