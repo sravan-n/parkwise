@@ -10,6 +10,18 @@ Parkwise is built as a responsive single-page application. Its main areas includ
 - **Park details:** view park overview, alerts, and related park information.
 - **Location-aware behavior:** initialize the Explore experience using the user's state when location access is available.
 
+## Features
+
+- **Explore parks:** browse NPS-managed places through responsive park cards.
+- **State filtering:** narrow the Explore view to parks in the selected state.
+- **Park search:** autocomplete by park name and navigate directly to a park.
+- **Park details:** view park descriptions, directions, photos, activities, weather, and contact information.
+- **Park alerts:** load park alerts with loading, error, empty, and retry states.
+- **Location-aware initialization:** use the user's state when location access is available.
+- **Responsive navigation:** compact two-row mobile header with state filtering and park search.
+- **Activity browsing:** grouped, alphabetized activities with icons and full labels.
+- **Dark mode:** switch between light and dark application themes.
+
 ## Project structure
 
 ```text
@@ -43,6 +55,7 @@ Key source areas:
 - `src/features/explore/ParkSearch.tsx` is the navbar park search. It reads the park names from `ParkService` and does not use the shared context.
 - `src/services/HttpService.ts` chooses direct or proxied NPS HTTP configuration. It also shares one request between identical GET calls (same URL and query params) that are in flight at the same time.
 - `src/services/ParkService.ts`, `AlertsService.ts`, and `LocationService.ts` encapsulate API services. `ParkService.callParkNamesApi()` loads the name and code of every park (`GET /parks?limit=500`) for search.
+- `src/services/constants/activity-icons.ts` maps NPS activity names to Lucide icons, with React Icons used only when a suitable Lucide icon is unavailable.
 - `api/nps/[...path].js` keeps the NPS key server-side in Vercel deployments.
 
 ## Technical stack
@@ -55,6 +68,7 @@ Key source areas:
 - **Tailwind CSS 4** — utility-first styling
 - **shadcn/ui and Base UI** — accessible UI primitives/components
 - **Lucide React** — icons
+- **React Icons** — supplemental icon families for activity mappings without suitable Lucide equivalents
 - **Vercel Functions** — server-side NPS API proxy
 - **ESLint** — source linting
 
