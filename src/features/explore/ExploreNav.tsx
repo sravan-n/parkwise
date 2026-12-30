@@ -1,5 +1,4 @@
-﻿import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+﻿import { Link, useLocation } from "react-router-dom";
 import { BinocularsIcon } from "lucide-react";
 import Nav from "@/components/layout/Nav";
 import ParkSearch from "./ParkSearch";
@@ -13,18 +12,14 @@ import {
 
 export default function ExploreNav() {
   const { pathname } = useLocation();
-  const [searchOpen, setSearchOpen] = useState(false);
-  // Below `sm` an open search takes over the whole bar.
-  const takeover = pathname === "/" && searchOpen;
 
   return (
     <Nav
-      actionsExpanded={takeover}
       actions={
         pathname === "/" && (
           <>
-            <ParkSearch open={searchOpen} onOpenChange={setSearchOpen} />
-            <div className={searchOpen ? "max-sm:hidden" : "contents"}>
+            <ParkSearch />
+            <div className="contents">
               <StateFilter />
             </div>
           </>
@@ -34,7 +29,7 @@ export default function ExploreNav() {
       {/* Left: title */}
       <Link
         to="/"
-        className={`flex items-center gap-1 justify-self-start text-lg font-semibold ${takeover ? "max-sm:hidden" : ""}`}
+        className="flex items-center gap-1 justify-self-start text-lg font-semibold"
       >
         <img
           src="/logo.png"
@@ -45,8 +40,7 @@ export default function ExploreNav() {
       </Link>
 
       {/* Center: navigation links */}
-      {/* Hidden on mobile: the logo already links to Explore and the bar is too narrow */}
-      <NavigationMenu className="max-sm:hidden">
+      <NavigationMenu>
         <NavigationMenuList className="gap-1">
           <NavigationMenuItem>
             <NavigationMenuLink
