@@ -30,48 +30,54 @@ export default function ParkCard({
   activities,
 }: ParkCardProps) {
   return (
-    <Card className="aspect-4/3 w-full min-w-0 max-w-full gap-0 py-0">
-      {/* Image: 80% of the card height */}
-      <div className="relative min-h-0 flex-4 bg-muted">
-        {image?.url ? (
-          <img
-            src={image.url}
-            alt={image.alt ?? name}
-            loading="lazy"
-            className="size-full object-cover"
-          />
-        ) : (
-          <div className="flex size-full items-center justify-center text-muted-foreground">
-            <ImageIcon className="size-8" aria-hidden="true" />
-          </div>
-        )}
+    <Link
+      to={`/parks/${parkCode}`}
+      aria-label={`Explore ${name}`}
+      className="block min-w-0"
+    >
+      <Card className="aspect-4/3 w-full min-w-0 max-w-full gap-0 py-0 transition-colors hover:bg-muted/50">
+        {/* Image: 80% of the card height */}
+        <div className="relative min-h-0 flex-4 bg-muted">
+          {image?.url ? (
+            <img
+              src={image.url}
+              alt={image.alt ?? name}
+              loading="lazy"
+              className="size-full object-cover"
+            />
+          ) : (
+            <div className="flex size-full items-center justify-center text-muted-foreground">
+              <ImageIcon className="size-8" aria-hidden="true" />
+            </div>
+          )}
 
-        {/* Optional designation badge, top-left of the image */}
-        {designation && (
-          <Badge variant="secondary" className="absolute top-2 left-2">
-            {designation}
-          </Badge>
-        )}
-  
-      </div>
-
-      {/* Footer: 20% of the card height. Name and state left, button right */}
-      <CardFooter className="min-h-0 flex-1 justify-between gap-3">
-        <div className="min-w-0">
-          <CardTitle className="truncate text-sm font-semibold">
-            {name}
-          </CardTitle>
-          <CardDescription className="truncate text-xs">{state}</CardDescription>
+          {/* Optional designation badge, top-left of the image */}
+          {designation && (
+            <Badge variant="secondary" className="absolute top-2 left-2">
+              {designation}
+            </Badge>
+          )}
         </div>
-        <Button
-          size="sm"
-          className="shrink-0"
-          nativeButton={false}
-          render={<Link to={`/parks/${parkCode}`} />}
-        >
-          Explore
-        </Button>
-      </CardFooter>
-    </Card>
+
+        {/* Footer: 20% of the card height. Name and state left, button right */}
+        <CardFooter className="min-h-0 flex-1 justify-between gap-3">
+          <div className="min-w-0">
+            <CardTitle className="truncate text-sm font-semibold">
+              {name}
+            </CardTitle>
+            <CardDescription className="truncate text-xs">
+              {state}
+            </CardDescription>
+          </div>
+          <Button
+            size="sm"
+            className="pointer-events-none shrink-0"
+            tabIndex={-1}
+          >
+            Explore
+          </Button>
+        </CardFooter>
+      </Card>
+    </Link>
   );
 }
